@@ -14,11 +14,11 @@ zokou({
 async (origineMessage, zk, commandeOptions) => {
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
+   if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
    
     let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
-    if(!isHentaiGroupe && !superUser) { repondre(`Ce groupe n'est pas un groupe de pervert , calme t'es ardeure l'ami`) ; return ;}
+    if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
 
   const url = 'https://api.waifu.pics/nsfw/waifu'; // Remplace avec ton lien réel
 
@@ -28,7 +28,7 @@ async (origineMessage, zk, commandeOptions) => {
 
     zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
   } catch (error) {
-    repondre('Erreur lors de la récupération des données : ' +error);
+    repondre('Error fetching content : ' +error);
   }
 });
 
@@ -43,11 +43,11 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
+   if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
-  if(!isHentaiGroupe && !superUser) { repondre(`Ce groupe n'est pas un groupe de pervert , calme t'es ardeure l'ami`) ; return ;}
+  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
 
 
   const url = 'https://api.waifu.pics/nsfw/trap'; // Remplace avec ton lien réel
@@ -58,7 +58,7 @@ async (origineMessage, zk, commandeOptions) => {
 
     zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
   } catch (error) {
-    repondre('Erreur lors de la récupération des données :', error);
+    repondre('Error fetching content :', error);
   }
 });
 
@@ -71,11 +71,11 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
-  if(!isHentaiGroupe && !superUser) { repondre(`Ce groupe n'est pas un groupe de pervert , calme t'es ardeure l'ami`) ; return ;}
+  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
 
   const url = 'https://api.waifu.pics/nsfw/neko'//apiWaifu("neko"); // Remplace avec ton lien réel
 
@@ -85,7 +85,7 @@ async (origineMessage, zk, commandeOptions) => {
 
     zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
   } catch (error) {
-    repondre('Erreur lors de la récupération des données :', error);
+    repondre('Error fetching content :', error);
   }
 });
 
@@ -99,11 +99,11 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
-  if(!isHentaiGroupe && !superUser) { repondre(`Ce groupe n'est pas un groupe de pervert , calme t'es ardeure l'ami`) ; return ;}
+  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
 
   const url = 'https://api.waifu.pics/nsfw/blowjob'; // Remplace avec ton lien réel
 
@@ -113,7 +113,7 @@ async (origineMessage, zk, commandeOptions) => {
 
     zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
   } catch (error) {
-    repondre('Erreur lors de la récupération des données :', error);
+    repondre('Error fetching content :', error);
   }
 });
 
@@ -127,11 +127,11 @@ zokou({
 async (origineMessage, zk, commandeOptions) => {
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
-  if(!isHentaiGroupe && !superUser) { repondre(`Ce groupe n'est pas un groupe de pervert , calme t'es ardeure l'ami`) ; return ;}
+  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
 
   try {
 
