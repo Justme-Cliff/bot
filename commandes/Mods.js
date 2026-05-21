@@ -39,59 +39,28 @@ zokou({ nomCom: "tgstickers", categorie: "Mods" }, async (dest, zk, commandeOpti
   let api = 'https://api.telegram.org/bot' + tgToken + '/getStickerSet?name=' + encodeURIComponent(name) ;
 
   try {
+    const stickers = await axios.get(api);
+    const result = stickers.data.result;
+    const total = result.stickers.length;
 
-    let stickers = await axios.get(api) ;
+    repondre(`⚡ *${result.title}*\n📦 ${total} stickers — downloading all now...`);
 
-    let type = null ;
-
-    if (stickers.data.result.is_animated === true ||stickers.data.result.is_video === true  ) {
-
-        type = 'Stickers animé'
-    } else {
-      type = 'Stickers non animé'
-    }
-
-    let msg = `   Zk-stickers-dl
-    
-*nom :* ${stickers.data.result.name}
-*Type :* ${type} 
-*Nombre de stickes :* ${(stickers.data.result.stickers).length}
-
-    Telechargements en cours`
-
-    await  repondre(msg) ;
-
-     for ( let i = 0 ; i < (stickers.data.result.stickers).length ; i++ ) {
-
-        let file = await axios.get(`https://api.telegram.org/bot${tgToken}/getFile?file_id=${stickers.data.result.stickers[i].file_id}`);
-
-        let buffer = await axios({
-          method: 'get',
-          url: `https://api.telegram.org/file/bot${tgToken}/${file.data.result.file_path}`,
-          responseType: 'arraybuffer',
-        })
-
-
+    const downloadOne = async (s) => {
+        const file = await axios.get(`https://api.telegram.org/bot${tgToken}/getFile?file_id=${s.file_id}`);
+        const buffer = await axios({ method: 'get', url: `https://api.telegram.org/file/bot${tgToken}/${file.data.result.file_path}`, responseType: 'arraybuffer' });
         const sticker = new Sticker(buffer.data, {
-          pack: nomAuteurMessage,
-          author: "ANONYMOUS",
-          type: StickerTypes.FULL,
-          categories: ['🤩', '🎉'],
-          id: '12345',
-          quality: 50,
-          background: '#000000'
+            pack: result.title,
+            author: nomAuteurMessage,
+            type: StickerTypes.FULL,
+            categories: ['🤩', '🎉'],
+            quality: 50,
         });
-  
-        const stickerBuffer = await sticker.toBuffer(); // Convertit l'autocollant en tampon (Buffer)
-  
-        await zk.sendMessage(
-          dest,
-          {
-            sticker: stickerBuffer, // Utilisez le tampon (Buffer) directement dans l'objet de message
-          },
-          { quoted: ms }
-        ); 
-     }
+        return sticker.toBuffer();
+    };
+
+    // Download all in parallel then send all at once
+    const buffers = await Promise.all(result.stickers.map(downloadOne));
+    await Promise.all(buffers.map(buf => zk.sendMessage(dest, { sticker: buf }, { quoted: ms })));
 
   } catch (e) {
     repondre("❌ Error: " + e.message);
