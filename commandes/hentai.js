@@ -1,188 +1,70 @@
-
-const {zokou } = require("../framework/zokou");
+const { zokou } = require("../framework/zokou");
 const axios = require('axios');
-const cheerio = require('cheerio');
-let func = require('../framework/mesfonctions') ;
-let hdb = require('../bdd/hentai') ;
+let hdb = require('../bdd/hentai');
 
-
-zokou({
-  nomCom: "hwaifu",
-  categorie: "Hentai",
-  reaction: "🙄"
-},
-async (origineMessage, zk, commandeOptions) => {
-  const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
-
-   if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
-   
-    let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
-
-    if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
-
-  const url = 'https://api.waifu.pics/nsfw/waifu'; // Remplace avec ton lien réel
-
-  try { for (let i = 0 ; i < 5 ; i++ ) {
-    const response = await axios.get(url);
-    const imageUrl = response.data.url;
-
-    zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
-  } catch (error) {
-    repondre('Error fetching content : ' +error);
-  }
-});
-
-
-  /////////////// hneko //////////
-zokou({
-  nomCom: "trap",
-  categorie: "Hentai",
-  reaction: "🙄"
-},
-async (origineMessage, zk, commandeOptions) => {
-  
-  const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
-
-   if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
-   
-  let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
-
-  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
-
-
-  const url = 'https://api.waifu.pics/nsfw/trap'; // Remplace avec ton lien réel
-
-  try { for (let i = 0 ; i < 5 ; i++ ) {
-    const response = await axios.get(url);
-    const imageUrl = response.data.url;
-
-    zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
-  } catch (error) {
-    repondre('Error fetching content :', error);
-  }
-});
-
-zokou({
-  nomCom: "hneko",
-  categorie: "Hentai",
-  reaction: "🙄"
-},
-async (origineMessage, zk, commandeOptions) => {
-  
-  const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
-
-  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
-   
-  let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
-
-  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
-
-  const url = 'https://api.waifu.pics/nsfw/neko'//apiWaifu("neko"); // Remplace avec ton lien réel
-
-  try { for (let i = 0 ;i < 5 ; i++) {
-    const response = await axios.get(url);
-    const imageUrl = response.data.url;
-
-    zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
-  } catch (error) {
-    repondre('Error fetching content :', error);
-  }
-});
-
-
-zokou({
-  nomCom: "blowjob",
-  categorie: "Hentai",
-  reaction: "🙄"
-},
-async (origineMessage, zk, commandeOptions) => {
-  
-  const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
-
-  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
-   
-  let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
-
-  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
-
-  const url = 'https://api.waifu.pics/nsfw/blowjob'; // Remplace avec ton lien réel
-
-  try { for (let i = 0 ; i < 5 ; i++ ) {
-    const response = await axios.get(url);
-    const imageUrl = response.data.url;
-
-    zk.sendMessage(origineMessage, { image: { url: imageUrl } }, { quoted: ms }); }
-  } catch (error) {
-    repondre('Error fetching content :', error);
-  }
-});
-
-
-
-zokou({
-  nomCom: "hentaivid",
-  categorie: "Hentai",
-  reaction: "🙄"
-},
-async (origineMessage, zk, commandeOptions) => {
-  const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
-
-  if (!verifGroupe && !superUser ) { repondre(`This command only works in groups.`) ; return ;}
-   
-  let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
-
-  if(!isHentaiGroupe && !superUser) { repondre(`NSFW is not enabled in this group. An admin must use .nsfw on first.`) ; return ;}
-
-  try {
-
-      let videos = await hentai()
-
-       let length ;
-
-        if (videos.length > 10) {
-            length = 10
-        } else {
-            length = videos.length ;
-        }
-
-      
-
-       let i = Math.floor(Math.random() * length) ;
-
-      zk.sendMessage(origineMessage,{video :{url : videos[i].video_1}, caption : `*Titre :* ${videos[i].title} \n *Category:* ${videos[i].category}`},{quoted : ms})
-
-
-  } catch (error) {
-    console.log(error)
-  }
-});
-
-
-
-
-
-
-
-async function hentai() {	
-  return new Promise((resolve, reject) => {	
-      const page = Math.floor(Math.random() * 1153)	
-      axios.get('https://sfmcompile.club/page/'+page)	
-      .then((data) => {	
-          const $ = cheerio.load(data.data)	
-          const hasil = []	
-          $('#primary > div > div > ul > li > article').each(function (a, b) {	
-              hasil.push({	
-                  title: $(b).find('header > h2').text(),	
-                  link: $(b).find('header > h2 > a').attr('href'),	
-                  category: $(b).find('header > div.entry-before-title > span > span').text().replace('in ', ''),	
-                  share_count: $(b).find('header > div.entry-after-title > p > span.entry-shares').text(),	
-                  views_count: $(b).find('header > div.entry-after-title > p > span.entry-views').text(),	
-                  type: $(b).find('source').attr('type') || 'image/jpeg',	
-                  video_1: $(b).find('source').attr('src') || $(b).find('img').attr('data-src'),	
-                   video_2: $(b).find('video > a').attr('href') || ''	
-              })	
-          })	
-          resolve(hasil) 	
-      })	
-  })	
+async function getDanbooruImages(tags, count = 4) {
+    const urls = [];
+    for (let i = 0; i < count; i++) {
+        try {
+            const res = await axios.get(`https://danbooru.donmai.us/posts/random.json?tags=${encodeURIComponent(tags)}`, { timeout: 8000 });
+            if (res.data?.file_url) urls.push(res.data.file_url);
+        } catch (e) {}
+    }
+    return urls;
 }
+
+function nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre) {
+    if (!verifGroupe && !superUser) { repondre("This command only works in groups."); return false; }
+    if (!isHentaiGroupe && !superUser) { repondre("NSFW is not enabled in this group. An admin must run .nsfw on first."); return false; }
+    return true;
+}
+
+zokou({ nomCom: "hwaifu", categorie: "Hentai", reaction: "🙄" }, async (origineMessage, zk, commandeOptions) => {
+    const { repondre, ms, verifGroupe, superUser } = commandeOptions;
+    const isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage);
+    if (!nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre)) return;
+    const urls = await getDanbooruImages('rating:explicit waifu');
+    if (!urls.length) return repondre("❌ No results found.");
+    for (const url of urls) zk.sendMessage(origineMessage, { image: { url } }, { quoted: ms });
+});
+
+zokou({ nomCom: "trap", categorie: "Hentai", reaction: "🙄" }, async (origineMessage, zk, commandeOptions) => {
+    const { repondre, ms, verifGroupe, superUser } = commandeOptions;
+    const isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage);
+    if (!nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre)) return;
+    const urls = await getDanbooruImages('rating:explicit trap');
+    if (!urls.length) return repondre("❌ No results found.");
+    for (const url of urls) zk.sendMessage(origineMessage, { image: { url } }, { quoted: ms });
+});
+
+zokou({ nomCom: "hneko", categorie: "Hentai", reaction: "🙄" }, async (origineMessage, zk, commandeOptions) => {
+    const { repondre, ms, verifGroupe, superUser } = commandeOptions;
+    const isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage);
+    if (!nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre)) return;
+    const urls = await getDanbooruImages('rating:explicit neko');
+    if (!urls.length) return repondre("❌ No results found.");
+    for (const url of urls) zk.sendMessage(origineMessage, { image: { url } }, { quoted: ms });
+});
+
+zokou({ nomCom: "blowjob", categorie: "Hentai", reaction: "🙄" }, async (origineMessage, zk, commandeOptions) => {
+    const { repondre, ms, verifGroupe, superUser } = commandeOptions;
+    const isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage);
+    if (!nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre)) return;
+    const urls = await getDanbooruImages('rating:explicit oral');
+    if (!urls.length) return repondre("❌ No results found.");
+    for (const url of urls) zk.sendMessage(origineMessage, { image: { url } }, { quoted: ms });
+});
+
+zokou({ nomCom: "hentaivid", categorie: "Hentai", reaction: "🙄" }, async (origineMessage, zk, commandeOptions) => {
+    const { repondre, ms, verifGroupe, superUser } = commandeOptions;
+    const isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage);
+    if (!nsfwGuard(verifGroupe, superUser, isHentaiGroupe, repondre)) return;
+    try {
+        const res = await axios.get(`https://danbooru.donmai.us/posts/random.json?tags=rating:explicit+animated`, { timeout: 8000 });
+        const url = res.data?.file_url;
+        if (!url) return repondre("❌ No video found.");
+        zk.sendMessage(origineMessage, { video: { url }, caption: res.data?.tag_string_general?.split(' ').slice(0,5).join(', ') || '' }, { quoted: ms });
+    } catch (e) {
+        repondre("❌ Error: " + e.message);
+    }
+});
