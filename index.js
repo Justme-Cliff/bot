@@ -144,7 +144,7 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
                 // ms.message.extendedTextMessage?.contextInfo?.quotedMessage.
                 var mr = ms.message?.extendedTextMessage?.contextInfo?.mentionedJid;
                 var utilisateur = mr ? mr : msgRepondu ? auteurMsgRepondu : "";
-                var auteurMessage = verifGroupe ? (ms.key.participant ? ms.key.participant : ms.participant) : origineMessage;
+                var auteurMessage = verifGroupe ? decodeJid(ms.key.participant ? ms.key.participant : ms.participant) : origineMessage;
                 if (ms.key.fromMe) {
                     auteurMessage = idBot;
                 }
