@@ -34,7 +34,9 @@ zokou({ nomCom: "tgstickers", categorie: "Mods" }, async (dest, zk, commandeOpti
 
   let name = lien.split('/addstickers/')[1] ;
 
-  let api = 'https://api.telegram.org/bot891038791:AAHWB1dQd-vi0IbH2NjKYUk-hqQ8rQuzPD4/getStickerSet?name=' + encodeURIComponent(name) ;
+  const tgToken = process.env.TELEGRAM_BOT_TOKEN;
+  if (!tgToken) { repondre("❌ Set TELEGRAM_BOT_TOKEN in Railway env vars first.\nGet one free from @BotFather on Telegram."); return; }
+  let api = 'https://api.telegram.org/bot' + tgToken + '/getStickerSet?name=' + encodeURIComponent(name) ;
 
   try {
 
@@ -61,12 +63,12 @@ zokou({ nomCom: "tgstickers", categorie: "Mods" }, async (dest, zk, commandeOpti
 
      for ( let i = 0 ; i < (stickers.data.result.stickers).length ; i++ ) {
 
-        let file = await axios.get(`https://api.telegram.org/bot891038791:AAHWB1dQd-vi0IbH2NjKYUk-hqQ8rQuzPD4/getFile?file_id=${stickers.data.result.stickers[i].file_id}`) ;
+        let file = await axios.get(`https://api.telegram.org/bot${tgToken}/getFile?file_id=${stickers.data.result.stickers[i].file_id}`);
 
         let buffer = await axios({
-          method: 'get',  // Utilisez 'get' pour télécharger le fichier
-          url:`https://api.telegram.org/file/bot891038791:AAHWB1dQd-vi0IbH2NjKYUk-hqQ8rQuzPD4/${file.data.result.file_path}` ,
-          responseType: 'arraybuffer',  // Définissez le type de réponse sur 'stream' pour gérer un flux de données
+          method: 'get',
+          url: `https://api.telegram.org/file/bot${tgToken}/${file.data.result.file_path}`,
+          responseType: 'arraybuffer',
         })
 
 
@@ -92,7 +94,7 @@ zokou({ nomCom: "tgstickers", categorie: "Mods" }, async (dest, zk, commandeOpti
      }
 
   } catch (e) {
-    repondre("erreur lors de la procédure \n", e);
+    repondre("❌ Error: " + e.message);
   }
 });
 
