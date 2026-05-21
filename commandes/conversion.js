@@ -414,10 +414,34 @@ zokou({ nomCom: "trd", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
         }
 
    } else {
-     
+
      repondre('Please mention the text message to translate')
    }
 
 
 
-})
+});
+
+zokou({ nomCom: "take", categorie: "Conversion", reaction: "✂️" }, async (origineMessage, zk, commandeOptions) => {
+    const { ms, msgRepondu, repondre, nomAuteurMessage } = commandeOptions;
+
+    if (!msgRepondu || !msgRepondu.stickerMessage) {
+        repondre("Reply to a sticker with .take to steal it with your name on it.");
+        return;
+    }
+
+    try {
+        const media = await zk.downloadAndSaveMediaMessage(msgRepondu.stickerMessage);
+        const sticker = new Sticker(media, {
+            pack: nomAuteurMessage,
+            author: "ANONYMOUS",
+            type: StickerTypes.FULL,
+            categories: ['🤩', '🎉'],
+            quality: 80,
+        });
+        const buffer = await sticker.toBuffer();
+        zk.sendMessage(origineMessage, { sticker: buffer }, { quoted: ms });
+    } catch (e) {
+        repondre("❌ Failed to take sticker: " + e.message);
+    }
+});
