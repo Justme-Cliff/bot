@@ -18,43 +18,24 @@ zokou({ nomCom: "tagall", categorie: "Group", reaction: "📣" }, async (dest, z
 
  
 
-  if (!verifGroupe) { repondre("✋🏿 This command is for groops only ❌"); return; }
-  if (!arg || arg === ' ') {
-  mess = 'Aucun Message'
-  } else {
-    mess = arg.join(' ')
-  } ;
-  let membresGroupe = verifGroupe ? await infosGroupe.participants : ""
-  var tag = ""; 
-  tag += `========================\n  
-        🌟 *ANONYMOUS* 🌟
-========================\n
-👥 Groupe : ${nomGroupe} 🚀 
-👤 Auteur : *${nomAuteurMessage}* 👋 
-📜 Message : *${mess}* 📝
-========================\n
-\n
+  if (!verifGroupe) { repondre("This command is for groups only."); return; }
+  if (!(verifAdmin || superUser)) { repondre("Only admins can use this command."); return; }
 
-` ;
+  const mess = (!arg || !arg[0]) ? '' : arg.join(' ');
 
+  let metadata;
+  try { metadata = await zk.groupMetadata(dest); } catch(e) { repondre("❌ Could not fetch group members."); return; }
+  const membresGroupe = metadata.participants;
 
+  let emoji = ['🦴', '👀', '😮‍💨', '❌', '✔️', '😇', '⚙️', '🔧', '🎊', '😡', '🙏🏿', '⛔️', '$','😟','🥵','🐅'];
+  let random = Math.floor(Math.random() * emoji.length);
 
-
-  let emoji = ['🦴', '👀', '😮‍💨', '❌', '✔️', '😇', '⚙️', '🔧', '🎊', '😡', '🙏🏿', '⛔️', '$','😟','🥵','🐅']
-  let random = Math.floor(Math.random() * (emoji.length - 1))
-
-
+  let tag = `⚡ *ANONYMOUS* ⚡\n👥 *${nomGroupe}*\n✍️ *${nomAuteurMessage}*${mess ? `\n📢 ${mess}` : ''}\n\n`;
   for (const membre of membresGroupe) {
-    tag += `${emoji[random]}      @${membre.id.split("@")[0]}\n`
+    tag += `${emoji[random]} @${membre.id.split("@")[0]}\n`;
   }
 
- 
- if (verifAdmin || superUser) {
-
-  zk.sendMessage(dest, { text: tag, mentions: membresGroupe.map((i) => i.id) }, { quoted: ms })
-
-   } else { repondre('This command is for admins only')}
-
+  zk.sendMessage(dest, { text: tag, mentions: membresGroupe.map((i) => i.id) }, { quoted: ms });
 });
 
 
@@ -700,21 +681,15 @@ zokou({nomCom:"announce",categorie: "Group",reaction:"🎤"},async(dest,zk,comma
 
   const {repondre,msgRepondu,verifGroupe,arg ,verifAdmin , superUser}=commandeOptions;
 
-  if(!verifGroupe)  { repondre('Cette commande n\' est possible que dans les groupes ')} ;
-  if (verifAdmin || superUser) { 
+  if(!verifGroupe)  { repondre('This command is for groups only.'); return; }
+  if (!(verifAdmin || superUser)) { repondre('Only admins can use this command.'); return; }
 
-  let metadata = await zk.groupMetadata(dest) ;
+  let metadata;
+  try { metadata = await zk.groupMetadata(dest); } catch(e) { repondre("❌ Could not fetch group members."); return; }
 
-  //console.log(metadata.participants)
- let tag = [] ;
-  for (const participant of metadata.participants ) {
-
-      tag.push(participant.id) ;
-  }
-  //console.log(tag)
+  let tag = metadata.participants.map(p => p.id);
 
     if(msgRepondu) {
-      console.log(msgRepondu)
       let msg ;
 
       if (msgRepondu.imageMessage) {
@@ -795,9 +770,6 @@ zokou({nomCom:"announce",categorie: "Group",reaction:"🎤"},async(dest,zk,comma
       )
     }
 
-} else {
-  repondre('Commande reservée au admins')
-}
 });
 
 

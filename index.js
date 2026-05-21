@@ -665,11 +665,11 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
 
                         try {
                             reagir(origineMessage, zk, ms, cd.reaction);
-                            cd.fonction(origineMessage, zk, commandeOptions);
+                            await cd.fonction(origineMessage, zk, commandeOptions);
                         }
                         catch (e) {
                             console.log("😡😡 " + e);
-                            zk.sendMessage(origineMessage, { text: "😡😡 " + e }, { quoted: ms });
+                            zk.sendMessage(origineMessage, { text: "❌ " + e.message }, { quoted: ms });
                         }
                     
                     }} ;
