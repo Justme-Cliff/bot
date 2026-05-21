@@ -1,37 +1,27 @@
-const {zokou}=require("../framework/zokou")
+const { zokou } = require("../framework/zokou");
 
+zokou({ nomCom: "viewonce", categorie: "General", reaction: "🤲🏿" }, async (dest, zk, commandeOptions) => {
+    const { ms, msgRepondu, repondre } = commandeOptions;
 
+    if (!msgRepondu) { return repondre("*Reply to a view-once message to reveal it.*"); }
 
-zokou({nomCom:"viewonce",categorie: "General",reaction:"🤲🏿"},async(dest,zk,commandeOptions)=>{
+    const vo = msgRepondu.viewOnceMessageV2Extension || msgRepondu.viewOnceMessageV2 || msgRepondu.viewOnceMessage;
 
-const {ms,msgRepondu,repondre}=commandeOptions;
+    if (!vo) { return repondre("The message you replied to is not a view-once message."); }
 
+    const inner = vo.message || vo;
 
-if(!msgRepondu){return repondre("*Reply to a view-once message to reveal it.*");}
-
-
-if(msgRepondu.viewOnceMessageV2)
-{
-      if(msgRepondu.viewOnceMessageV2.message.imageMessage)
-       {
-         var image =await zk.downloadAndSaveMediaMessage(msgRepondu.viewOnceMessageV2.message.imageMessage)
-        var texte = msgRepondu.viewOnceMessageV2.message.imageMessage.caption
-    
-     await zk.sendMessage(dest,{image:{url:image},caption:texte},{quoted:ms})
-      }else if(msgRepondu.viewOnceMessageV2.message.videoMessage){
-
-    var video = await zk.downloadAndSaveMediaMessage(msgRepondu.viewOnceMessageV2.message.videoMessage)
-var texte =msgRepondu.viewOnceMessageV2.message.videoMessage.caption
-
-
-await zk.sendMessage(dest,{video:{url:video},caption:texte},{quoted:ms})
-
-}
-}else
-{
-   return repondre("The message you replied to is not a view-once message.")
-}
-
-
-
-})
+    try {
+        if (inner.imageMessage) {
+            const image = await zk.downloadAndSaveMediaMessage(inner.imageMessage);
+            await zk.sendMessage(dest, { image: { url: image }, caption: inner.imageMessage.caption || '' }, { quoted: ms });
+        } else if (inner.videoMessage) {
+            const video = await zk.downloadAndSaveMediaMessage(inner.videoMessage);
+            await zk.sendMessage(dest, { video: { url: video }, caption: inner.videoMessage.caption || '' }, { quoted: ms });
+        } else {
+            repondre("Unsupported view-once format.");
+        }
+    } catch (e) {
+        repondre("❌ Failed to reveal: " + e.message);
+    }
+});
