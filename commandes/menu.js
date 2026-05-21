@@ -1,4 +1,3 @@
-const util = require('util');
 const fs = require('fs-extra');
 const { zokou } = require(__dirname + "/../framework/zokou");
 const { format } = require(__dirname + "/../framework/mesfonctions");
@@ -6,97 +5,76 @@ const os = require("os");
 const moment = require("moment-timezone");
 const s = require(__dirname + "/../set");
 
-zokou({ nomCom: "menu", reaction:"📁",categorie: "Général" }, async (dest, zk, commandeOptions) => {
-    let { ms, repondre ,prefixe,nomAuteurMessage,mybotpic} = commandeOptions;
+const CATEGORY_ICONS = {
+    "General":      "🏠",
+    "AI":           "🤖",
+    "Conversion":   "🔄",
+    "Download":     "📥",
+    "Search":       "🔍",
+    "Group":        "👥",
+    "Mods":         "⚙️",
+    "Games":        "🎮",
+    "Fun":          "🎉",
+    "Logo":         "🎨",
+    "Weeb":         "🌸",
+    "Hentai":       "🔞",
+    "Reaction":     "😄",
+    "Image Editor": "🖼️",
+};
+
+zokou({ nomCom: "menu", reaction: "📋", categorie: "General" }, async (dest, zk, commandeOptions) => {
+    let { ms, repondre, prefixe, nomAuteurMessage } = commandeOptions;
     let { cm } = require(__dirname + "/../framework//zokou");
-    var coms = {};
-    var mode = "public";
-    
-    if ((s.MODE).toLowerCase() != "oui") {
-        mode = "privé";
-    }
 
-     
+    const mode = (s.MODE || "").toLowerCase() === "oui" ? "Public" : "Private";
 
-    cm.map(async (com, index) => {
-        if (!coms[com.categorie])
-            coms[com.categorie] = [];
+    moment.tz.setDefault('Etc/GMT');
+    const time = moment().format('HH:mm:ss');
+    const date = moment().format('MM/DD/YYYY');
+    const mem = format(os.totalmem() - os.freemem());
+
+    const coms = {};
+    cm.forEach(com => {
+        if (!coms[com.categorie]) coms[com.categorie] = [];
         coms[com.categorie].push(com.nomCom);
     });
 
-    moment.tz.setDefault('Etc/GMT');
+    let msg = ``;
+    msg += `╔━━━━━━━━━━━━━━━━━━━━━━╗\n`;
+    msg += `║  ⚡ *ANONYMOUS* ⚡  ║\n`;
+    msg += `╚━━━━━━━━━━━━━━━━━━━━━━╝\n\n`;
 
-// Créer une date et une heure en GMT
-const temps = moment().format('HH:mm:ss');
-const date = moment().format('DD/MM/YYYY');
+    msg += `👤 *Owner* › ${s.NOM_OWNER}\n`;
+    msg += `🔑 *Prefix* › ${prefixe}\n`;
+    msg += `🌐 *Mode* › ${mode}\n`;
+    msg += `📦 *Commands* › ${cm.length}\n`;
+    msg += `🕐 *Time* › ${time}\n`;
+    msg += `📅 *Date* › ${date}\n`;
+    msg += `💾 *RAM* › ${mem}\n\n`;
 
-  let infoMsg =  `
-╭────✧${s.BOT}✧────◆
-│   *Préfixe* : ${s.PREFIXE}
-│   *Owner* : ${s.NOM_OWNER}
-│   *Mode* : ${mode}
-│   *Commandes* : ${cm.length}
-│   *Date* : ${date}
-│   *Heure* : ${temps}
-│   *Mémoire* : ${format(os.totalmem() - os.freemem())}/${format(os.totalmem())}
-│   *Plateforme* : ${os.platform()}
-│   *Développeurs* : Djalega++ 
-│  & M๏𝓷keℽ D Lบffy
-╰─────✧WA-BOT✧─────◆ \n\n`;
-    
-let menuMsg = `
-👋 salut ${nomAuteurMessage} 👋
-
-*Voici la liste de mes commandes :*
-◇                             ◇
-`;
+    msg += `━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+    msg += `👋 Hey *${nomAuteurMessage}*\n`;
+    msg += `━━━━━━━━━━━━━━━━━━━━━━━━━\n\n`;
 
     for (const cat in coms) {
-        menuMsg += `╭────❏ *${cat}* ❏`;
-        for (const cmd of coms[cat]) {
-            menuMsg += `
-│ ${cmd}`;
-        }
-        menuMsg += `
-╰═════════════⊷ \n`
+        const icon = CATEGORY_ICONS[cat] || "▸";
+        msg += `${icon} *${cat.toUpperCase()}*\n`;
+        const cmds = coms[cat].map(c => `\`${prefixe}${c}\``).join('  ');
+        msg += `${cmds}\n\n`;
     }
 
-    menuMsg += `
-◇            ◇
-*»»————— ★ —————««*
-Pour utiliser  une  commande, tapez  ${prefixe}"nom de la commande"
- 
- powered by zokou-md
-                                                
-*»»————— ★ —————««*
-`;
+    msg += `━━━━━━━━━━━━━━━━━━━━━━━━━\n`;
+    msg += `💡 Type ${prefixe}*command* to use it\n`;
+    msg += `⚡ *Powered by ANONYMOUS*`;
 
-    
-   var lien = mybotpic();
-
-   if (lien.match(/\.(mp4|gif)$/i)) {
+    const bannerPath = __dirname + '/../media/banner.jpg';
     try {
-        zk.sendMessage(dest, { video: { url: lien }, caption:infoMsg + menuMsg, footer: "Je suis *Zokou-MD*, développé par Djalega++" , gifPlayback : true}, { quoted: ms });
+        zk.sendMessage(dest, {
+            image: { url: bannerPath },
+            caption: msg,
+            footer: "⚡ ANONYMOUS"
+        }, { quoted: ms });
+    } catch (e) {
+        repondre(msg);
     }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-// Vérification pour .jpeg ou .png
-else if (lien.match(/\.(jpeg|png|jpg)$/i)) {
-    try {
-        zk.sendMessage(dest, { image: { url: lien }, caption:infoMsg + menuMsg, footer: "Je suis *Zokou-MD*, développé par Djalega++" }, { quoted: ms });
-    }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-else {
-    
-    repondre(infoMsg + menuMsg);
-    
-}
-
 });

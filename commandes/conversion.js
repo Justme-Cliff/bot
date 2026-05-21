@@ -43,7 +43,7 @@ const alea = (ext) => {
     }
 
     sticker = new Sticker(buffer, {
-      pack:"Zokou-Md" ,
+      pack:"ANONYMOUS" ,
       author: nomAuteurMessage,
       type:
         arg.includes("crop") || arg.includes("c")
@@ -67,7 +67,7 @@ const alea = (ext) => {
     }
 
     sticker = new Sticker(buffer, {
-      pack:"Zokou-Md", // pack stick
+      pack:"ANONYMOUS", // pack stick
       author:  nomAuteurMessage, // nom de l auteur du stick
       type:
         arg.includes("-r") || arg.includes("-c")
@@ -76,7 +76,7 @@ const alea = (ext) => {
       quality: 40,
     });
   } else {
-    repondre("Veuillez mentionné une image ou une vidéo!");
+    repondre("Please mention an image or video!");
     return;
   }
 
@@ -103,7 +103,7 @@ try{
 zokou({nomCom:"scrop",categorie: "Conversion", reaction: "👨🏿‍💻"},async(origineMessage,zk,commandeOptions)=>{
    const {ms , msgRepondu,arg,repondre,nomAuteurMessage} = commandeOptions ;
 
-  if(!msgRepondu) { repondre( 'veiller mentionner le media' ) ; return } ;
+  if(!msgRepondu) { repondre( 'Please mention a media file' ) ; return } ;
   if(!(arg[0])) {
        pack = nomAuteurMessage
   } else {
@@ -115,7 +115,7 @@ zokou({nomCom:"scrop",categorie: "Conversion", reaction: "👨🏿‍💻"},asyn
 mediamsg = msgRepondu.videoMessage
   } 
    else {
-    repondre('Euh un media svp'); return
+    repondre('Please send a media file'); return
   } ;
 
   var stick = await zk.downloadAndSaveMediaMessage(mediamsg)
@@ -137,7 +137,7 @@ mediamsg = msgRepondu.videoMessage
 zokou({nomCom:"jeprend",categorie: "Conversion", reaction: "👨🏿‍💻"},async(origineMessage,zk,commandeOptions)=>{
    const {ms , msgRepondu,arg,repondre,nomAuteurMessage} = commandeOptions ;
 
-  if(!msgRepondu) { repondre( 'veiller mentionner le media' ) ; return } ;
+  if(!msgRepondu) { repondre( 'Please mention a media file' ) ; return } ;
   if(!(arg[0])) {
        pack = nomAuteurMessage
   } else {
@@ -151,7 +151,7 @@ mediamsg = msgRepondu.videoMessage
   else if (msgRepondu.stickerMessage) {
     mediamsg = msgRepondu.stickerMessage ;
   } else {
-    repondre('Euh un media svp'); return
+    repondre('Please send a media file'); return
   } ;
 
   var stick = await zk.downloadAndSaveMediaMessage(mediamsg)
@@ -176,7 +176,7 @@ zokou({ nomCom: "ecrire", categorie: "Conversion", reaction: "👨🏿‍💻" }
   const { ms, msgRepondu, arg, repondre, nomAuteurMessage } = commandeOptions;
 
   if (!msgRepondu) {
-    repondre('Veuillez mentionner une image');
+    repondre('Please mention an image');
     return;
   }
 
@@ -186,7 +186,7 @@ zokou({ nomCom: "ecrire", categorie: "Conversion", reaction: "👨🏿‍💻" }
   } ;
   text = arg.join(' ') ;
   
-  if(!text || text === null) {repondre('Veiller inserer un texte') ; return } ;
+  if(!text || text === null) {repondre('Please insert a text') ; return } ;
  
   
   const mediamsg = msgRepondu.imageMessage;
@@ -223,7 +223,7 @@ zokou({ nomCom: "ecrire", categorie: "Conversion", reaction: "👨🏿‍💻" }
     // Créer le sticker
     const stickerMess = new Sticker(meme, {
       pack: nomAuteurMessage,
-      author: 'Zokou-Md',
+      author: 'ANONYMOUS',
       type: StickerTypes.FULL,
       categories: ["🤩", "🎉"],
       id: "12345",
@@ -240,14 +240,14 @@ zokou({ nomCom: "ecrire", categorie: "Conversion", reaction: "👨🏿‍💻" }
 
   } catch (error) {
     console.error('Erreur lors de l\'envoi sur Imgur :', error);
-    repondre('Une erreur est survenue lors de la création du mème.');
+    repondre('An error occurred while creating the meme.');
   }
 });
 
 /* zokou({nomCom:"url",categorie: "Conversion", reaction: "👨🏿‍💻"},async(origineMessage,zk,commandeOptions)=>{
    const {ms , msgRepondu,arg,repondre,nomAuteurMessage} = commandeOptions ;
 
-  if(!msgRepondu) { repondre( 'veiller mentionner le media' ) ; return } ;
+  if(!msgRepondu) { repondre( 'Please mention a media file' ) ; return } ;
  
   if (msgRepondu.imageMessage) {
      mediamsg = msgRepondu.imageMessage
@@ -282,13 +282,13 @@ zokou({ nomCom: "ecrire", categorie: "Conversion", reaction: "👨🏿‍💻" }
     
   } else if(msgRepondu.videoMessage) {
 mediamsg = msgRepondu.videoMessage
-     repondre('commande non achever') ; return
+     repondre('Command incomplete') ; return
   }  
   else if (msgRepondu.stickerMessage) {
     mediamsg = msgRepondu.stickerMessage ;
-    repondre('commande non achever') ; return
+    repondre('Command incomplete') ; return
   } else {
-    repondre('Euh un media svp'); return
+    repondre('Please send a media file'); return
   } ; 
 
 
@@ -298,10 +298,10 @@ mediamsg = msgRepondu.videoMessage
 zokou({nomCom:"photo",categorie: "Conversion", reaction: "👨🏿‍💻"},async(dest,zk,commandeOptions)=>{
    const {ms , msgRepondu,arg,repondre,nomAuteurMessage} = commandeOptions ;
 
-  if(!msgRepondu) { repondre( 'veiller mentionner le media' ) ; return } ;
+  if(!msgRepondu) { repondre( 'Please mention a media file' ) ; return } ;
  
    if (!msgRepondu.stickerMessage) {
-      repondre('Euh mentionner un sticker non-animé'); return
+      repondre('Please mention a non-animated sticker'); return
   } ;
 
  let mediaMess = await zk.downloadAndSaveMediaMessage(msgRepondu.stickerMessage);
@@ -318,7 +318,7 @@ zokou({nomCom:"photo",categorie: "Conversion", reaction: "👨🏿‍💻"},asyn
             zk.sendMessage(
               dest,
               {
-                text: 'Un sticker non animé svp',
+                text: 'Please send a non-animated sticker',
               },
               { quoted: ms }
             );
@@ -363,7 +363,7 @@ zokou({ nomCom: "url", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
     const { msgRepondu, repondre } = commandeOptions;
 
     if (!msgRepondu) {
-        repondre('Veuillez mentionner une vidéo ou une image.');
+        repondre('Please mention a video or image.');
         return;
     }
 
@@ -374,7 +374,7 @@ zokou({ nomCom: "url", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
     } else if (msgRepondu.imageMessage) {
         mediaPath = await zk.downloadAndSaveMediaMessage(msgRepondu.imageMessage);
     } else {
-        repondre('Veuillez mentionner une vidéo ou une image.');
+        repondre('Please mention a video or image.');
         return;
     }
 
@@ -385,7 +385,7 @@ zokou({ nomCom: "url", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
         repondre(telegraphUrl);
     } catch (error) {
         console.error('Erreur lors de la création du lien Telegraph :', error);
-        repondre('Erreur lors de la création du lien Telegraph.');
+        repondre('Error creating Telegraph link.');
     }
 });
 
@@ -400,7 +400,7 @@ zokou({ nomCom: "trd", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
       
      
 
-       if(!arg || !arg[0]) { repondre('indiquer le language dans lequel vous voulez traduire (ex :  fr , en)') ; return }
+       if(!arg || !arg[0]) { repondre('Specify the language to translate to (e.g. fr, en)') ; return }
    
 
          let texttraduit = await traduire(msgRepondu.conversation , {to : arg[0]}) ;
@@ -409,13 +409,13 @@ zokou({ nomCom: "trd", categorie: "Conversion", reaction: "👨🏿‍💻" }, a
 
         } catch (error) {
           
-          repondre('Mentionner un message texte') ;
+          repondre('Please mention a text message') ;
       
         }
 
    } else {
      
-     repondre('Mentionner le message texte a traduire')
+     repondre('Please mention the text message to translate')
    }
 
 

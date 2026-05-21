@@ -1,94 +1,52 @@
 const { zokou } = require('../framework/zokou');
-const {addOrUpdateDataInAlive , getDataFromAlive} = require('../bdd/alive')
+const { addOrUpdateDataInAlive, getDataFromAlive } = require('../bdd/alive');
 const moment = require("moment-timezone");
 const s = require(__dirname + "/../set");
 
-zokou(
-    {
-        nomCom : 'alive',
-        categorie : 'Général'
-        
-    },async (dest,zk,commandeOptions) => {
+zokou({ nomCom: 'alive', categorie: 'General' }, async (dest, zk, commandeOptions) => {
+    const { ms, arg, repondre, superUser } = commandeOptions;
+    const data = await getDataFromAlive();
 
- const {ms , arg, repondre,superUser} = commandeOptions;
+    if (!arg || !arg[0] || arg.join('') === '') {
+        if (data) {
+            const { message, lien } = data;
+            const mode = (s.MODE || '').toLowerCase() === 'oui' ? 'Public' : 'Private';
+            moment.tz.setDefault('Etc/GMT');
+            const time = moment().format('HH:mm:ss');
+            const date = moment().format('MM/DD/YYYY');
 
- const data = await getDataFromAlive();
+            const alivemsg =
+`╔━━━━━━━━━━━━━━━━━━━━━━╗
+║  ⚡ *ANONYMOUS* ⚡  ║
+╚━━━━━━━━━━━━━━━━━━━━━━╝
 
- if (!arg || !arg[0] || arg.join('') === '') {
+✅ *Bot is online and running*
 
-    if(data) {
-       
-        const {message , lien} = data;
+👤 *Owner* › ${s.NOM_OWNER}
+🌐 *Mode* › ${mode}
+📅 *Date* › ${date}
+🕐 *Time* › ${time}
 
+💬 ${message}
 
-        var mode = "public";
-        if (s.MODE != "oui") {
-            mode = "privé";
+⚡ *ANONYMOUS*`;
+
+            if (lien && lien.match(/\.(mp4|gif)$/i)) {
+                zk.sendMessage(dest, { video: { url: lien }, caption: alivemsg, gifPlayback: true }, { quoted: ms });
+            } else if (lien && lien.match(/\.(jpeg|png|jpg)$/i)) {
+                zk.sendMessage(dest, { image: { url: lien }, caption: alivemsg }, { quoted: ms });
+            } else {
+                repondre(alivemsg);
+            }
+        } else {
+            if (!superUser) { repondre("No alive message set."); return; }
+            repondre("No alive message set yet.\nFormat: .alive your message;image_or_video_link");
         }
-      
-    
-     
-    moment.tz.setDefault('Etc/GMT');
-
-// Créer une date et une heure en GMT
-const temps = moment().format('HH:mm:ss');
-const date = moment().format('DD/MM/YYYY');
-
-    const alivemsg = `
-*Proprietaire* : ${s.NOM_OWNER}
-*Mode* : ${mode}
-*Date* : ${date}
-*Heure* : ${temps}
-
- ${message}
- 
- 
- *Zokou_MD version 2.0*`
-
- if (lien.match(/\.(mp4|gif)$/i)) {
-    try {
-        zk.sendMessage(dest, { video: { url: lien }, caption: alivemsg }, { quoted: ms });
-    }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-// Vérification pour .jpeg ou .png
-else if (lien.match(/\.(jpeg|png|jpg)$/i)) {
-    try {
-        zk.sendMessage(dest, { image: { url: lien }, caption: alivemsg }, { quoted: ms });
-    }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-else {
-    
-    repondre(alivemsg);
-    
-}
-
     } else {
-        if(!superUser) { repondre("il n'a pas d'alive pour ce bot") ; return};
-
-      await   repondre("Vous n'avez pas encore enregistrer votre alive , pour ce faire ;\n tapez entrez apres alive votre message et votre lien image ou video dans ce contete : .alive message;lien");
-         repondre(" je prend mon temps pour t'expliquer ; gars a toi si tu fait faux")
-     }
- } else {
-
-    if(!superUser) { repondre ("Seul le proprietaire a le droit de modifier l'alive") ; return};
-
-  
-    const texte = arg.join(' ').split(';')[0];
-    const tlien = arg.join(' ').split(';')[1]; 
-
-
-    
-await addOrUpdateDataInAlive(texte , tlien)
-
-repondre('message alive actualiser avec succes')
-
-}
-    });
+        if (!superUser) { repondre("Only the owner can set the alive message."); return; }
+        const texte = arg.join(' ').split(';')[0];
+        const tlien = arg.join(' ').split(';')[1];
+        await addOrUpdateDataInAlive(texte, tlien);
+        repondre('✅ Alive message updated.');
+    }
+});

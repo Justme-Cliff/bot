@@ -45,7 +45,7 @@ zokou (
             }
 
         } else {
-            repondre('Veillez mentionner un audio svp')
+            repondre('Please mentionner un audio svp')
         }
     }
 );
@@ -90,7 +90,7 @@ zokou (
             }
 
         } else {
-            repondre('Veillez mentionner un audio svp')
+            repondre('Please mentionner un audio svp')
         }
     }
 );
@@ -120,13 +120,13 @@ zokou(
               fs.unlinkSync(ran3);
             });
           } catch (e) {
-            repondre("Erreur : " + e);
+            repondre("Error: " + e);
           }
         } else {
           repondre("La commande ne marche qu'avec des messages audio");
         }
       } else {
-        repondre("Veuillez mentionner un audio svp");
+        repondre("Please mentionner un audio svp");
       }
     }
   );
@@ -156,13 +156,13 @@ zokou(
               fs.unlinkSync(ran5);
             });
           } catch (e) {
-            repondre("Erreur : " + e);
+            repondre("Error: " + e);
           }
         } else {
           repondre("La commande ne marche qu'avec des messages audio");
         }
       } else {
-        repondre("Veuillez mentionner un audio svp");
+        repondre("Please mentionner un audio svp");
       }
     }
   );
@@ -193,13 +193,13 @@ zokou(
               fs.unlinkSync(ranSmooth);
             });
           } catch (e) {
-            repondre("Erreur : " + e);
+            repondre("Error: " + e);
           }
         } else {
           repondre("La commande ne marche qu'avec des audios");
         }
       } else {
-        repondre("Veuillez mentionner un audio svp");
+        repondre("Please mentionner un audio svp");
       }
     }
   );
@@ -230,13 +230,13 @@ zokou(
               fs.unlinkSync(ranTempo);
             });
           } catch (e) {
-            repondre("Erreur : " + e);
+            repondre("Error: " + e);
           }
         } else {
           repondre("La commande ne marche qu'avec des messages audio");
         }
       } else {
-        repondre("Veuillez mentionner un audio svp");
+        repondre("Please mentionner un audio svp");
       }
     }
   );
@@ -267,13 +267,13 @@ zokou(
               fs.unlinkSync(ranNightcore);
             });
           } catch (e) {
-            repondre("Erreur : " + e);
+            repondre("Error: " + e);
           }
         } else {
           repondre("La commande ne marche qu'avec des messages audio");
         }
       } else {
-        repondre("Veuillez mentionner un audio svp");
+        repondre("Please mentionner un audio svp");
       }
     }
   );

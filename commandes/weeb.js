@@ -122,7 +122,7 @@ return repondre("😋😋");
       zk.sendMessage(origineMessage,{image : {url : `./cosplay.jpg`}},{quoted :ms}) }
   
   } catch (e) {
-    repondre("je reçois malheureusement une erreur : " + e);
+    repondre("je reçois malheureusement une error: " + e);
   }
 });
 

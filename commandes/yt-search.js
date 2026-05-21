@@ -4,12 +4,12 @@ const yts = require("yt-search");
 const ytdl = require('ytdl-core');
 const fs = require('fs');
 
-zokou({ nomCom: "yts", categorie: "Recherche", reaction: "✋" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "yts", categorie: "Search", reaction: "✋" }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, arg } = commandeOptions;
   const query = arg.join(" ");
 
   if (!query[0]) {
-    repondre("Veuillez entrer un terme de recherche s'il vous plaît.");
+    repondre("Please entrer un terme de recherche s'il vous plaît.");
     return;
   }
 
@@ -21,7 +21,7 @@ zokou({ nomCom: "yts", categorie: "Recherche", reaction: "✋" }, async (dest, z
     for (let i = 0; i < 10; i++) {
       captions += `----------------\nTitre : ${resultat[i].title}\nDurée : ${resultat[i].timestamp}\nLien : ${resultat[i].url}\n`;
     }
-    captions += "\n======\n*powered by Zokou-Md*";
+    captions += "\n======\n*powered by ANONYMOUS*";
 
     // repondre(captions)
     zk.sendMessage(dest, { image: { url: resultat[0].thumbnail }, caption: captions }, { quoted: ms });
@@ -32,13 +32,13 @@ zokou({ nomCom: "yts", categorie: "Recherche", reaction: "✋" }, async (dest, z
 
 zokou({
   nomCom: "ytmp4",
-  categorie: "Téléchargement",
+  categorie: "Download",
   reaction: "🎥"
 }, async (origineMessage, zk, commandeOptions) => {
   const { arg, ms, repondre } = commandeOptions;
 
   if (!arg[0]) {
-    repondre("Veillez entrer un lien youtube  s'il vous plaît");
+    repondre("Please entrer un lien youtube  s'il vous plaît");
     return;
   }
 
@@ -77,30 +77,30 @@ _*En cours de téléchargement...*_\n\n`
 
     fileStream.on('finish', () => {
       // Envoi du fichier vidéo en utilisant l'URL du fichier local
-      zk.sendMessage(origineMessage, { video: { url: `./${filename}` }, caption: "Powered by *Zokou-Md*", gifPlayback: false }, { quoted: ms });
+      zk.sendMessage(origineMessage, { video: { url: `./${filename}` }, caption: "Powered by *ANONYMOUS*", gifPlayback: false }, { quoted: ms });
 
     });
 
     fileStream.on('error', (error) => {
       console.error('Erreur lors de l\'écriture du fichier vidéo :', error);
-      repondre('Une erreur est survenue lors de l\'écriture du fichier vidéo.');
+      repondre('An error occurred lors de l\'écriture du fichier vidéo.');
     });
 
   } catch (error) {
     console.error('Erreur lors de la recherche ou du téléchargement de la vidéo :', error);
-    repondre('Une erreur est survenue lors de la recherche ou du téléchargement de la vidéo.' + error);
+    repondre('An error occurred lors de la recherche ou du téléchargement de la vidéo.' + error);
   }
 });
 
 zokou({
   nomCom: "ytmp3",
-  categorie: "Téléchargement",
+  categorie: "Download",
   reaction: "💿"
 }, async (origineMessage, zk, commandeOptions) => {
   const { ms, repondre, arg } = commandeOptions;
 
   if (!arg[0]) {
-    repondre("Veuillez insérer un lien youtube svp s'il vous plaît.");
+    repondre("Please insérer un lien youtube svp s'il vous plaît.");
     return;
   }
 
@@ -124,11 +124,11 @@ zokou({
 
     fileStream.on('error', (error) => {
       console.error('Erreur lors de l\'écriture du fichier audio :', error);
-      repondre('Une erreur est survenue lors de l\'écriture du fichier audio.');
+      repondre('An error occurred lors de l\'écriture du fichier audio.');
     });
 
   } catch (error) {
     console.error('Erreur lors de la recherche ou du téléchargement de la vidéo :', error);
-    repondre('Une erreur est survenue lors de la recherche ou du téléchargement de la vidéo.');
+    repondre('An error occurred lors de la recherche ou du téléchargement de la vidéo.');
   }
 });

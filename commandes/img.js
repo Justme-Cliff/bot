@@ -7,14 +7,14 @@ var gis = require('g-i-s');
 
 zokou({
   nomCom: "img",
-  categorie: "Recherche",
+  categorie: "Search",
   reaction: "📷"
 },
 async (dest, zk, commandeOptions) => {
   const { repondre, ms, arg } = commandeOptions;
 
   if (!arg[0]) {
-    repondre('Veuillez fournir un terme de recherche pour les images !');
+    repondre('Please fournir un terme de recherche pour les images !');
     return;
   }
 
@@ -24,7 +24,7 @@ async (dest, zk, commandeOptions) => {
 
   function envoiImage(e,r)
    {
-        if(e){repondre("oups une erreur ")}else{for(var a=0;a<5;a++){zk.sendMessage(dest,{image:{url:r[a].url}},{quoted:ms});}}
+        if(e){repondre("oops une erreur ")}else{for(var a=0;a<5;a++){zk.sendMessage(dest,{image:{url:r[a].url}},{quoted:ms});}}
     
    }
 

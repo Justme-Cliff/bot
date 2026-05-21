@@ -9,7 +9,7 @@ const baileys_1 = require("@whiskeysockets/baileys");
 const fs = require('fs-extra');
 const util = require('util');
 let { listall } = require('./stylish-font');
-/*_________by Djalega++
+/*_________by Cliff
 
 fonction zJson:
 récupère un objet json
@@ -25,14 +25,14 @@ données contenues dans la reponse de la requête
 /** ********* */
 module.exports.genererNomFichier = async (extension) => {
     var randomNbre = Math.floor(Math.random() * 2000);
-    var nomFichier = `Zok${randomNbre}.${extension}`;
+    var nomFichier = `ANON${randomNbre}.${extension}`;
     return nomFichier;
 };
 /** ****** */
 /** ************ */
 module.exports.stick = async (buffer, author) => {
     var sticker = new Sticker(buffer, {
-        pack: 'Zokou-MD',
+        pack: 'ANONYMOUS',
         author: author,
         type: StickerTypes.FULL,
         categories: ['🤩', '🎉'],

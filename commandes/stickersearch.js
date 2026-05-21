@@ -4,14 +4,14 @@ const {zokou} = require("../framework/zokou");
 
 zokou({
   nomCom: "stickersearch",
-  categorie: "Recherche",
+  categorie: "Search",
   reaction: "🍁"
 },
 async (dest, zk, commandeOptions) => {
   const { repondre, ms, arg, nomAuteurMessage } = commandeOptions;
 
   if (!arg[0]) {
-    repondre("Veuillez fournir un terme de recherche !");
+    repondre("Please fournir un terme de recherche !");
     return;
   }
 
@@ -33,7 +33,7 @@ async (dest, zk, commandeOptions) => {
 
     const stickerMess = new Sticker(gifUrl, {
       pack: packname,
-      author: 'Zokou-MD',
+      author: 'ANONYMOUS',
       type: StickerTypes.FULL,
       categories: ["🤩", "🎉"],
       id: "12345",

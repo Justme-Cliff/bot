@@ -7,22 +7,22 @@ const databasePath = path.join(__dirname, './database.db');
 const DATABASE_URL = process.env.DATABASE_URL === undefined
     ? databasePath
     : process.env.DATABASE_URL;
-module.exports = { session: process.env.SESSION_ID || 'zokk',
+module.exports = { session: process.env.SESSION_ID || 'anon',
      ETAT:process.env.ETAT,
     PREFIXE: process.env.PREFIXE,
-    NOM_OWNER: process.env.NOM_OWNER || "Zokou-Md",
-    NUMERO_OWNER : process.env.NUMERO_OWNER,              
+    NOM_OWNER: process.env.NOM_OWNER || "Cliff",
+    NUMERO_OWNER : process.env.NUMERO_OWNER || "17864445476",
     LECTURE_AUTO_STATUS: process.env.LECTURE_AUTO_STATUS || "non",
     TELECHARGER_AUTO_STATUS: process.env.TELECHARGER_AUTO_STATUS || 'non',
     MODE: process.env.MODE_PUBLIC,
     PM_PERMIT: process.env.PM_PERMIT || 'non',
-    BOT : process.env.NOM_BOT || 'Zokou_MD',
-    URL : process.env.LIENS_MENU || 'https://static.animecorner.me/2023/08/op2.jpg',
+    BOT : process.env.NOM_BOT || 'ANONYMOUS',
+    URL : process.env.LIENS_MENU || path.join(__dirname, 'media/banner.jpg'),
     HEROKU_APP_NAME : process.env.HEROKU_APP_NAME,
     HEROKU_APY_KEY : process.env.HEROKU_APY_KEY ,
     WARN_COUNT : process.env.WARN_COUNT || '3' ,
     //GPT : process.env.OPENAI_API_KEY,
-    DP : process.env.STARTING_BOT_MESSAGE || 'oui',
+    DP : process.env.STARTING_BOT_MESSAGE || 'non',
     ATD : process.env.ANTI_DELETE_MESSAGE || 'non',            
     DATABASE_URL,
     DATABASE: DATABASE_URL === databasePath

@@ -41,7 +41,7 @@ Pour accepter le défi, tapez oui`,
    papier
    ciseaux
 
- Veillez envoyez votre choix`
+ Please envoyez votre choix`
  let players = [auteurMessage,auteurMsgRepondu] ;
 let choix = [] ;
 
@@ -49,7 +49,7 @@ let choix = [] ;
   
         for (const player of players) {
         
-         zk.sendMessage(origineMessage,{ text : `@${player.split("@")[0]} Veillez vous diriger dans cette discussion pour faire un choix https://wa.me/${idBot.split('@')[0]} ` , mentions : [player]})
+         zk.sendMessage(origineMessage,{ text : `@${player.split("@")[0]} Please vous diriger dans cette discussion pour faire un choix https://wa.me/${idBot.split('@')[0]} ` , mentions : [player]})
             zk.sendMessage(player,{text : msg2}) ;
              
           const msgrecu =  await zk.awaitForMessage({
@@ -144,10 +144,10 @@ zokou(
          let quizz = await axios.get("https://quizzapi.jomoreschi.fr/api/v1/quiz?limit=1&difficulty=facile") ;
 
          
-   let msg = `     Zokou-Quizz-Games
+   let msg = `     ANONYMOUS-Quizz-Games
 
-*Categorie :* ${quizz.data.quizzes[0].category}
-*Question :* ${quizz.data.quizzes[0].question}\n\n*Propositon de reponses :*\n`
+*Category:* ${quizz.data.quizzes[0].category}
+*Question:* ${quizz.data.quizzes[0].question}\n\n*Answer options:*\n`
     
 let Answers =[] ;
        for (const reponse of quizz.data.quizzes[0].badAnswers) {

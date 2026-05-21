@@ -6,12 +6,12 @@ const axios = require('axios');
 
 
 
-zokou({nomCom:"bot",reaction:"📡",categorie:"IA"},async(dest,zk,commandeOptions)=>{
+zokou({nomCom:"bot",reaction:"📡",categorie: "AI"},async(dest,zk,commandeOptions)=>{
 
   const {repondre,ms,arg}=commandeOptions;
   
     if(!arg || !arg[0])
-    {return repondre("oui je vous ecoute.")}
+    {return repondre("I'm listening.")}
     //var quest = arg.join(' ');
   try{
     
@@ -29,28 +29,28 @@ fetch(`http://api.brainshop.ai/get?bid=177607&key=NwzhALqeO1kubFVD&uid=[uid]&msg
       repondre(translatedResponse);
     })
     .catch(error => {
-      console.error('Erreur lors de la traduction en français :', error);
-      repondre('Erreur lors de la traduction en français');
+      console.error('Error during translation :', error);
+      repondre('Error during translation');
     });
 })
 .catch(error => {
-  console.error('Erreur lors de la requête à BrainShop :', error);
-  repondre('Erreur lors de la requête à BrainShop');
+  console.error('Error connecting to BrainShop :', error);
+  repondre('Error connecting to BrainShop');
 });
 
-  }catch(e){ repondre("oupsaa une erreur : "+e)}
+  }catch(e){ repondre("Oops an error: "+e)}
     
   
   });  
   
 
 
-zokou({ nomCom: "dalle", reaction: "📡", categorie: "IA" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "dalle", reaction: "📡", categorie: "AI" }, async (dest, zk, commandeOptions) => {
   const { repondre, arg, ms } = commandeOptions;
 
   try {
     if (!arg || arg.length === 0) {
-      return repondre(`Veuillez entrer les informations nécessaires pour générer l'image.`);
+      return repondre(`Please enter the required info to generate the image.`);
     }
 
     // Regrouper les arguments en une seule chaîne séparée par "-"
@@ -58,27 +58,27 @@ zokou({ nomCom: "dalle", reaction: "📡", categorie: "IA" }, async (dest, zk, c
     const response = await axios.get(`https://vihangayt.me/tools/photoleap?q=${image}`);
     
     const data = response.data;
-    let caption = '*Propulsé par ZOKOU-MD*';
+    let caption = '*Powered by ANONYMOUS*';
     
     if (data.status && data.owner && data.data) {
       // Utiliser les données retournées par le service
       const imageUrl = data.data;
       zk.sendMessage(dest, { image: { url: imageUrl }, caption: caption }, { quoted: ms });
     } else {
-      repondre("Erreur lors de la génération de l'image");
+      repondre("Error generating the image");
     }
   } catch (error) {
     console.error('Erreur:', error.message || 'Une erreur s\'est produite');
-    repondre("Oups, une erreur est survenue lors du traitement de votre demande.");
+    repondre("Oops, an error occurred while processing your request.");
   }
 });
 
-zokou({ nomCom: "gpt", reaction: "📡", categorie: "IA" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "gpt", reaction: "📡", categorie: "AI" }, async (dest, zk, commandeOptions) => {
   const { repondre, arg, ms } = commandeOptions;
 
   try {
     if (!arg || arg.length === 0) {
-      return repondre(`Veuillez poser une questions.`);
+      return repondre(`Please ask a question.`);
     }
 
     // Regrouper les arguments en une seule chaîne séparée par "-"
@@ -89,10 +89,10 @@ zokou({ nomCom: "gpt", reaction: "📡", categorie: "IA" }, async (dest, zk, com
     if (data) {
       repondre(data.data);
     } else {
-      repondre("Erreur lors de la génération de la reponse");
+      repondre("Error generating the response");
     }
   } catch (error) {
     console.error('Erreur:', error.message || 'Une erreur s\'est produite');
-    repondre("Oups, une erreur est survenue lors du traitement de votre demande.");
+    repondre("Oops, an error occurred while processing your request.");
   }
 });

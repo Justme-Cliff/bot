@@ -37,7 +37,7 @@ async (origineMessage, zk, commandeOptions) => {
 
 zokou({
   nomCom: "google",
-  categorie: "Recherche"
+  categorie: "Search"
 }, async (dest, zk, commandeOptions) => {
   const { arg, repondre } = commandeOptions;
   
@@ -60,13 +60,13 @@ zokou({
     const trdmsg = await traduire(msg,{to : 'fr'})
     repondre(trdmsg);
   } catch (error) {
-    repondre("Une erreur s'est produite lors de la recherche Google.");
+    repondre("An error occurred lors de la recherche Google.");
   }
 });
 
 zokou({
   nomCom: "imdb",
-  categorie: "Recherche"
+  categorie: "Search"
 }, async (dest, zk, commandeOptions) => {
   const { arg, repondre , ms } = commandeOptions;
 
@@ -110,7 +110,7 @@ zokou({
       quoted: ms,
     });
   } catch (error) {
-    repondre("Une erreur s'est produite lors de la recherche IMDb.");
+    repondre("An error occurred lors de la recherche IMDb.");
   }
 });
 
@@ -130,7 +130,7 @@ zokou({
   const emojis = arg.join(' ').split(';');
 
   if (emojis.length !== 2) {
-    repondre("Veuillez spécifier deux emojis en utilisant un point-virgule comme séparateur.");
+    repondre("Please spécifier deux emojis en utilisant un point-virgule comme séparateur.");
     return;
   }
 
@@ -159,7 +159,7 @@ zokou({
       repondre("Impossible de créer l'emoji mix.");
     }
   } catch (error) {
-    repondre("Une erreur s'est produite lors de la création de l'emoji mix." + error );
+    repondre("An error occurred lors de la création de l'emoji mix." + error );
   }
 });
 

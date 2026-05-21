@@ -15,18 +15,18 @@ const sleep =  (ms) =>{
   } ;
 
 
-zokou({ nomCom: "tgs", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "tgstickers", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, arg, nomAuteurMessage, superUser } = commandeOptions;
 
   if (!superUser) {
-    repondre('Commande reservée au propriétaire du bot'); return;
+    repondre('Commande reservée au propriétaire of the bot'); return;
   }
   //const apikey = conf.APILOLHUMAIN
 
- // if (apikey === null || apikey === 'null') { repondre('Veillez vérifier votre apikey ou si vous en avez pas , veiller crée un compte sur api.lolhuman.xyz et vous en procurer une.'); return; };
+ // if (apikey === null || apikey === 'null') { repondre('Please vérifier votre apikey ou si vous en avez pas , veiller crée un compte sur api.lolhuman.xyz et vous en procurer une.'); return; };
 
   if (!arg[0]) {
-    repondre("Veillez inserer un lien de stickers telegrame svp");
+    repondre("Please inserer un lien de stickers telegrame svp");
     return;
   }
 
@@ -72,7 +72,7 @@ zokou({ nomCom: "tgs", categorie: "Mods" }, async (dest, zk, commandeOptions) =>
 
         const sticker = new Sticker(buffer.data, {
           pack: nomAuteurMessage,
-          author: "Zokou-md",
+          author: "ANONYMOUS",
           type: StickerTypes.FULL,
           categories: ['🤩', '🎉'],
           id: '12345',
@@ -98,13 +98,13 @@ zokou({ nomCom: "tgs", categorie: "Mods" }, async (dest, zk, commandeOptions) =>
 
 
 
-zokou({ nomCom: "crew", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "newgroup", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, arg, auteurMessage, superUser, auteurMsgRepondu, msgRepondu } = commandeOptions;
 
   if (!superUser) { repondre("Reserver au modérateur "); return };
 
-  if (!arg[0]) { repondre('Veillez entrez le nom du groupe à creer'); return };
-  if (!msgRepondu) { repondre('Veillez mentionner un membre a ajouté '); return; }
+  if (!arg[0]) { repondre('Please entrez le nom of the group à creer'); return };
+  if (!msgRepondu) { repondre('Please mentionner un membre a ajouté '); return; }
 
   const name = arg.join(" ")
 
@@ -114,24 +114,24 @@ zokou({ nomCom: "crew", categorie: "Mods" }, async (dest, zk, commandeOptions) =
 
 });
 
-zokou({ nomCom: "bye", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "leave", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
 
   const { ms, repondre, verifGroupe, msgRepondu, verifAdmin, superUser, auteurMessage } = commandeOptions;
-  if (!verifGroupe) { repondre("commande reserver au groupe uniquement"); return };
+  if (!verifGroupe) { repondre("This command only works in groups."); return };
   if (!superUser) {
-    repondre("commande reservée au propriétaire");
+    repondre("Only the owner can use this command.");
     return;
   }
 
   await zk.groupLeave(dest)
 });
 
-zokou({ nomCom: "rejoindre", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "join", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
 
   const { arg, ms, repondre, verifGroupe, msgRepondu, verifAdmin, superUser, auteurMessage } = commandeOptions;
 
   if (!superUser) {
-    repondre("commande reservée au propriétaire du bot");
+    repondre("commande reservée au propriétaire of the bot");
     return;
   }
   let result = arg[0].split('https://chat.whatsapp.com/')[1] ;
@@ -144,12 +144,12 @@ zokou({ nomCom: "rejoindre", categorie: "Mods" }, async (dest, zk, commandeOptio
 })
 
 
-zokou({ nomCom: "jid", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "id", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
 
   const { arg, ms, repondre, verifGroupe, msgRepondu, verifAdmin, superUser, auteurMessage,auteurMsgRepondu } = commandeOptions;
 
          if (!superUser) {
-    repondre("commande reservée au propriétaire du bot");
+    repondre("commande reservée au propriétaire of the bot");
     return;
   }
               if(!msgRepondu) {
@@ -214,7 +214,7 @@ zokou({ nomCom: "jid", categorie: "Mods" }, async (dest, zk, commandeOptions) =>
           let media  = await zk.downloadAndSaveMediaMessage(msgRepondu.stickerMessage)
   
           let stickerMess = new Sticker(media, {
-            pack: 'Zokou-tag',
+            pack: 'ANONYMOUS',
             type: StickerTypes.CROPPED,
             categories: ["🤩", "🎉"],
             id: "12345",
@@ -249,13 +249,13 @@ zokou({ nomCom: "block", categorie: "Mods" }, async (dest, zk, commandeOptions) 
   const { arg, ms, repondre, verifGroupe, msgRepondu, verifAdmin, superUser, auteurMessage,auteurMsgRepondu } = commandeOptions;
 
          if (!superUser) {
-    repondre("commande reservée au propriétaire du bot");
+    repondre("commande reservée au propriétaire of the bot");
     return;
   }
              
               if(!msgRepondu) { 
                 if(verifGroupe) {
-                  repondre('Veillez mentionner la personne a bloquer'); return
+                  repondre('Please mentionner la personne a bloquer'); return
                 } ;
                 jid = dest
 
@@ -268,17 +268,17 @@ zokou({ nomCom: "block", categorie: "Mods" }, async (dest, zk, commandeOptions) 
 
   });
 
-zokou({ nomCom: "deblock", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "unblock", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
 
   const { arg, ms, repondre, verifGroupe, msgRepondu, verifAdmin, superUser, auteurMessage,auteurMsgRepondu } = commandeOptions;
 
          if (!superUser) {
-    repondre("commande reservée au propriétaire du bot");
+    repondre("commande reservée au propriétaire of the bot");
     return;
   }
               if(!msgRepondu) { 
                 if(verifGroupe) {
-                  repondre('Veillez mentionner la personne a debloquer'); return
+                  repondre('Please mentionner la personne a debloquer'); return
                 } ;
                 jid = dest
 
@@ -291,17 +291,17 @@ zokou({ nomCom: "deblock", categorie: "Mods" }, async (dest, zk, commandeOptions
   
     });
 
-zokou({ nomCom: "purge", categorie: "Groupe", reaction: "📣" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "purge", categorie: "Group", reaction: "📣" }, async (dest, zk, commandeOptions) => {
 
   const { auteurMessage ,ms, repondre, arg, verifGroupe, nomGroupe, infosGroupe, nomAuteurMessage, verifAdmin, superUser,prefixe } = commandeOptions
 
   const metadata = await zk.groupMetadata(dest) ;
  
 
-  if (!verifGroupe) { repondre("✋🏿 ✋🏿cette commande est réservée aux groupes ❌"); return; }
+  if (!verifGroupe) { repondre("✋🏿 This command is for groops only ❌"); return; }
   if (superUser || auteurMessage == metadata.owner) { 
   
-   repondre('Les membres non admins seront retiré du groupe vous avez 5 secondes pour revandiquer votre choix en redemarrant le bot') ;
+   repondre('Les membres non admins seront retiré of the group vous avez 5 secondes pour revandiquer votre choix en redemarrant the bot') ;
    await sleep(5000)
   let membresGroupe = verifGroupe ? await infosGroupe.participants : "";
 try {
@@ -322,7 +322,7 @@ await zk.groupParticipantsUpdate(
     
   }  
 } catch (e) {repondre("j'ai besoins des droit d'administration")} } else {
-  repondre("Commande reserver au proprietaire du groupe pour des raisons de securitée"); return
+  repondre("Commande reserver au proprietaire of the group pour des raisons de securitée"); return
 }
 });
 
@@ -334,7 +334,7 @@ zokou({
     const { ms, arg, auteurMsgRepondu, msgRepondu , repondre,prefixe,superUser } = commandeOptions;
 
     
-  if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire du bot') ; return}
+  if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire of the bot') ; return}
     if (!arg[0]) {
         // Fonction 'repondre' doit être définie pour envoyer une réponse.
         repondre(`mentionner la victime een tappant ${prefixe}ban add/del pour bannir/debannir la victime`);
@@ -351,7 +351,7 @@ zokou({
                
            addUserToBanList(auteurMsgRepondu) ;
            
-           repondre('Cet utiisateur est desormais banni des commandes du bot')
+           repondre('Cet utiisateur est desormais banni des commandes of the bot')
                 break;
                 case 'del':
                   let estbanni = await isUserBanned(auteurMsgRepondu)
@@ -385,7 +385,7 @@ zokou({
     const { ms, arg, auteurMsgRepondu, msgRepondu , repondre,prefixe,superUser,verifGroupe } = commandeOptions;
 
     
-  if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire du bot') ; return};
+  if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire of the bot') ; return};
   if(!verifGroupe) {repondre('commande reserver pour les groupes' ) ; return };
     if (!arg[0]) {
         // Fonction 'repondre' doit être définie pour envoyer une réponse.
@@ -466,7 +466,7 @@ if(!verifGroupe) {repondre('commande reserver pour les groupes' ) ; return };
 
 
           default:
-              repondre('mauvaise option');
+              repondre('Invalid option.');
               break;
       }
 } else { repondre('Vous avez pas droit a cette commande')}
@@ -480,10 +480,9 @@ zokou({
   const { ms, arg, auteurMsgRepondu, msgRepondu , repondre,prefixe,superUser } = commandeOptions;
 
   
-if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire du bot') ; return}
+if (!superUser) {repondre('Only the owner can use this command.') ; return}
   if (!arg[0]) {
-      // Fonction 'repondre' doit être définie pour envoyer une réponse.
-      repondre(`mentionner la personne en tappant ${prefixe}sudo add/del`);
+      repondre(`Reply to a user and type ${prefixe}sudo add or ${prefixe}sudo del`);
       return;
   };
 
@@ -493,25 +492,24 @@ if (!superUser) {repondre('Cette commande n\'est permis qu\'au proprietaire du b
 
          
  let youaresudo = await issudo(auteurMsgRepondu)
-         if(youaresudo) {repondre('Ce utilisateur est deja sudo') ; return}
-             
+         if(youaresudo) {repondre('This user is already a sudo.') ; return}
+
          addSudoNumber(auteurMsgRepondu)
-         repondre('succes')
+         repondre('✅ Done — user added as sudo.')
               break;
               case 'del':
                 let estsudo = await issudo(auteurMsgRepondu)
   if (estsudo) {
-      
       removeSudoNumber(auteurMsgRepondu);
-      repondre('Cet utilisateur est desormais non-sudo.');
+      repondre('✅ Done — user removed from sudo.');
   } else {
-    repondre('Cet utilisateur n\'est pas sudo.');
+    repondre('This user is not a sudo.');
   }
   break;
 
 
           default:
-              repondre('mauvaise option');
+              repondre('Invalid option.');
               break;
       }
   } else {
@@ -528,7 +526,7 @@ zokou({
 
      const {ms , repondre ,superUser , arg} = commandeOptions ;
 
-     if (!superUser) {repondre('tu n\'as pas les droits pour cette commande') ; return}
+     if (!superUser) {repondre('Only the owner can use this command.') ; return}
 
      const mbdd = require('../bdd/mention') ;
 
@@ -541,13 +539,13 @@ zokou({
       let etat ;
 
       if (alldata.length === 0 ) { repondre(`*consigne :*
--Pour activer ou modifier le mention ; suivez ce synax : mention lien type message
+-Pour enable ou modifier le mention ; suivez ce synax : mention lien type message
 Les differents type sont audio video image sticker
       
 exemple : mention https://static.animecorner.me/2023/08/op2.jpg image Salut moi c'est luffy`) ; return}
 
           if(data.status == 'non') {
-              etat = 'Desactiver'
+              etat = 'Desenable'
           } else {
             etat = 'Activer' ;
           }
@@ -562,7 +560,7 @@ exemple : mention https://static.animecorner.me/2023/08/op2.jpg image Salut moi 
 *Lien :* ${url}
 
 *consigne :*
--Pour activer ou modifier le mention ; suivez ce synax : mention lien type message
+-Pour enable ou modifier le mention ; suivez ce synax : mention lien type message
 Les differents type sont audio video image sticker
 
 exemple : mention https://static.animecorner.me/2023/08/op2.jpg image Salut moi c'est Luffy
@@ -590,7 +588,7 @@ exemple : mention https://static.animecorner.me/2023/08/op2.jpg image Salut moi 
                       repondre(' mention enregistrer ') ;
                   })
             } else {
-              repondre('*consigne :* Pour activer ou modifier le mention ; suivez ce synax : *mention lien type* ; Les differents type sont audio video image sticker')
+              repondre('*consigne :* Pour enable ou modifier le mention ; suivez ce synax : *mention lien type* ; Les differents type sont audio video image sticker')
          } 
         
         } else if ( arg.length === 1 && arg[0] == 'stop') {

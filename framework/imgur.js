@@ -25,7 +25,7 @@ async function uploadImageToImgur(imagePath, clientId) {
     return imageUrl;
   } catch (error) {
     console.error('Erreur lors de l\'envoi sur Imgur:', error);
-    throw new Error('Une erreur est survenue lors de l\'envoi sur Imgur.');
+    throw new Error('An error occurred lors de l\'envoi sur Imgur.');
   }
 }
 

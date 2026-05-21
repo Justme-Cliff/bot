@@ -1,0 +1,10 @@
+node_modules
+auth
+store.json
+set.env
+*.mp4
+*.mp3
+*.webp
+.git
+IMG_5596.JPG
+database.db

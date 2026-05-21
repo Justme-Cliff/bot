@@ -10,7 +10,7 @@ zokou(
 
        const {ms,repondre,superUser , arg} = commandeOptions ;
        
-       if(!superUser){repondre('Commande reserver au proprietaire du bot');return};
+       if(!superUser){repondre('Commande reserver au proprietaire of the bot');return};
        if(!arg[0] || !(arg.join('').split('='))) {repondre('Mauvais formats ; voici le mode d\'emploie.\nSetvar NOM_OWNER=Fredora');return};
      
     const text = arg.join(" ")
@@ -38,7 +38,7 @@ zokou(
 
        const {ms,repondre,superUser , arg} = commandeOptions ;
        
-       if(!superUser){repondre('Commande reserver au proprietaire du bot');return}; 
+       if(!superUser){repondre('Commande reserver au proprietaire of the bot');return}; 
       
             const Heroku = require("heroku-client");
 
@@ -68,7 +68,7 @@ str+= '🍁 *'+vr+'* '+'= '+h[vr]+'\n'
     
            const {ms,repondre,superUser , arg} = commandeOptions ;
            
-           if(!superUser){repondre('Commande reserver au proprietaire du bot');return}; 
+           if(!superUser){repondre('Commande reserver au proprietaire of the bot');return}; 
            if(!arg[0]) {repondre('Inserez le nom de la variabke en grand Charactere'); return} ;
       
            try {

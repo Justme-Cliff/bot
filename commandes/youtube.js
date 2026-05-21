@@ -9,13 +9,13 @@ const yts1 = require("youtube-yts");
 
 zokou({
   nomCom: "song",
-  categorie: "Recherche",
+  categorie: "Search",
   reaction: "💿"
 }, async (origineMessage, zk, commandeOptions) => {
   const { ms, repondre, arg } = commandeOptions;
      
   if (!arg[0]) {
-    repondre("Veuillez entrer un terme de recherche s'il vous plaît.");
+    repondre("Please entrer un terme de recherche s'il vous plaît.");
     return;
   }
 
@@ -95,7 +95,7 @@ _*En cours de téléchargement...*_\n\n`
 
       fileStream.on('error', (error) => {
         console.error('Erreur lors de l\'écriture du fichier audio :', error);
-        repondre('Une erreur est survenue lors de l\'écriture du fichier audio.');
+        repondre('An error occurred lors de l\'écriture du fichier audio.');
       });
     } else {
       repondre('Aucune vidéo trouvée.');
@@ -103,7 +103,7 @@ _*En cours de téléchargement...*_\n\n`
   } catch (error) {
     console.error('Erreur lors de la recherche ou du téléchargement de la vidéo :', error);
     
-    repondre('Une erreur est survenue lors de la recherche ou du téléchargement de la vidéo.');
+    repondre('An error occurred lors de la recherche ou du téléchargement de la vidéo.');
   }
 });
 
@@ -111,13 +111,13 @@ _*En cours de téléchargement...*_\n\n`
 
 zokou({
   nomCom: "video",
-  categorie: "Recherche",
+  categorie: "Search",
   reaction: "🎥"
 }, async (origineMessage, zk, commandeOptions) => {
   const { arg, ms, repondre } = commandeOptions;
 
   if (!arg[0]) {
-    repondre("Veillez entrer un terme de recherche s'il vous plaît");
+    repondre("Please entrer un terme de recherche s'il vous plaît");
     return;
   }
 
@@ -155,18 +155,18 @@ _*En cours de téléchargement...*_\n\n`
 
       fileStream.on('finish', () => {
         // Envoi du fichier vidéo en utilisant l'URL du fichier local
-        zk.sendMessage(origineMessage, { video: { url :"./video.mp4"} , caption: "*Zokou-Md", gifPlayback: false }, { quoted: ms });
+        zk.sendMessage(origineMessage, { video: { url :"./video.mp4"} , caption: "*ANONYMOUS", gifPlayback: false }, { quoted: ms });
       });
 
       fileStream.on('error', (error) => {
         console.error('Erreur lors de l\'écriture du fichier vidéo :', error);
-        repondre('Une erreur est survenue lors de l\'écriture du fichier vidéo.');
+        repondre('An error occurred lors de l\'écriture du fichier vidéo.');
       });
     } else {
       repondre('Aucune vidéo trouvée.');
     }
   } catch (error) {
     console.error('Erreur lors de la recherche ou du téléchargement de la vidéo :', error);
-    repondre('Une erreur est survenue lors de la recherche ou du téléchargement de la vidéo.');
+    repondre('An error occurred lors de la recherche ou du téléchargement de la vidéo.');
   }
 });

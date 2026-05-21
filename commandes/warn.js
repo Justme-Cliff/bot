@@ -21,16 +21,16 @@ if(verifAdmin || superUser) {
    let warn = await getWarnCountByJID(auteurMsgRepondu)
    let warnlimit = s.WARN_COUNT
    
-   if( warn >= warnlimit ) { await repondre('Cet utilisateur a atteint le nombre maximum d\'avertissement , par consequent sera retirer du groupe');
+   if( warn >= warnlimit ) { await repondre('Cet utilisateur a atteint le nombre maximum d\'warning , par consequent sera retirer of the group');
                 zk.groupParticipantsUpdate(dest, [auteurMsgRepondu], "remove")
  } else { 
 
     var rest = warnlimit - warn ;
-     repondre(`Cet utilisateur a un avertissement en plus dans sont casier ; nombre d'avertissement restant : ${rest} `)
+     repondre(`Cet utilisateur a un warning en plus dans sont casier ; nombre d'warning restant : ${rest} `)
    }
 } else if ( arg[0] === 'supp') { await resetWarnCountByJID(auteurMsgRepondu) 
 
-    repondre("le nombre d'avertissement a été renitialiser pour cet utilisateur")} else ( repondre('mentionner en utilisant .warn ou .warn supp'))
+    repondre("le nombre d'warning a été renitialiser pour cet utilisateur")} else ( repondre('mentionner en utilisant .warn ou .warn supp'))
    
 }  else {
     repondre('Vous avez besoins des droits d\'adminitration ')

@@ -2,17 +2,17 @@ const { zokou } = require("../framework/zokou");
 const {getAllSudoNumbers,isSudoTableNotEmpty} = require("../bdd/sudo")
 const conf = require("../set");
 
-zokou({ nomCom: "proprio", categorie: "Général", reaction: "💞" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "owner", categorie: "General", reaction: "💞" }, async (dest, zk, commandeOptions) => {
     const { ms , mybotpic } = commandeOptions;
     
   const thsudo = await isSudoTableNotEmpty()
 
   if (thsudo) {
-     let msg = `*Zokou Super-User*\n
-     *Numero proprietaire\n* :
+     let msg = `*ANONYMOUS Super-User*\n
+     *Owner Number\n* :
 - 🌟 @${conf.NUMERO_OWNER}
 
------- *Autre sudos* -----\n`
+------ *Other sudos* -----\n`
      
  let sudos = await getAllSudoNumbers()
 
@@ -29,7 +29,7 @@ zokou({ nomCom: "proprio", categorie: "Général", reaction: "💞" }, async (de
       zk.sendMessage(
         dest,
         {
-          image : { url : 'https://furansujapon.com/wp-content/uploads/2023/03/Saitama-dans-One-Punch-Man-1052x592.jpg'},
+          image : { url : mybotpic() },
           caption : msg,
           mentions : mentionedJid
         }
@@ -51,50 +51,26 @@ zokou({ nomCom: "proprio", categorie: "Général", reaction: "💞" }, async (de
   }
 });
 
-zokou({ nomCom: "dev", categorie: "Général", reaction: "💞" }, async (dest, zk, commandeOptions) => {
-    const { ms, mybotpic } = commandeOptions;
+zokou({ nomCom: "creator", categorie: "General", reaction: "💞" }, async (dest, zk, commandeOptions) => {
+    const { ms, mybotpic, repondre } = commandeOptions;
 
-    const devs = [
-      { nom: "Djalega++", numero: "22559763447" },
-      { nom: "᚛M๏𝓷keℽ D Lบffy᚜", numero: "22891733300" },
-      // Ajoute d'autres développeurs ici avec leur nom et numéro
-    ];
-
-    let message = "👋 Bienvenue chez Zokou ! Voici les développeurs :\n\n";
-    for (const dev of devs) {
-      message += `----------------\n• ${dev.nom} : https://wa.me/${dev.numero}\n`;
-    }
-  var lien = mybotpic()
-    if (lien.match(/\.(mp4|gif)$/i)) {
+    const message = `👋 *Welcome to ANONYMOUS!*\n\nCreated by *Cliff*\nContact: https://wa.me/17864445476`;
+    const lien = mybotpic();
     try {
-        zk.sendMessage(dest, { video: { url: lien }, caption:message }, { quoted: ms });
+        if (lien.match(/\.(mp4|gif)$/i)) {
+            zk.sendMessage(dest, { video: { url: lien }, caption: message, gifPlayback: true }, { quoted: ms });
+        } else {
+            zk.sendMessage(dest, { image: { url: lien }, caption: message }, { quoted: ms });
+        }
+    } catch (e) {
+        repondre(message);
     }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-// Vérification pour .jpeg ou .png
-else if (lien.match(/\.(jpeg|png|jpg)$/i)) {
-    try {
-        zk.sendMessage(dest, { image: { url: lien }, caption:message }, { quoted: ms });
-    }
-    catch (e) {
-        console.log("🥵🥵 Menu erreur " + e);
-        repondre("🥵🥵 Menu erreur " + e);
-    }
-} 
-else {
-    repondre(lien)
-    repondre("Le lien ne se termine ni par .mp4 ou .gif ni par .jpeg , jpg ou .png");
-    
-}
 });
 
-zokou({ nomCom: "support", categorie: "Général" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "support", categorie: "General" }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, auteurMessage, } = commandeOptions; 
  
-  repondre("Veillez voir la discussion privé pour le lien svp ")
+  repondre("Please check your private chat for the link.")
   await zk.sendMessage(auteurMessage,{text : `https://chat.whatsapp.com/H6oeuhfSMtV1Orjmf2NVnl`},{quoted :ms})
 
 })

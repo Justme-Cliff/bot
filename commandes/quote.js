@@ -4,7 +4,7 @@ const traduire = require('../framework/traduction');
 zokou({ nomCom: 'citation', categorie: 'Fun' }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, verifGroupe, arg } = commandeOptions;
   if (!verifGroupe) {
-    repondre('Commande réservée au groupe uniquement');
+    repondre('This command is for groops only');
     return;
   }
 
@@ -14,17 +14,17 @@ zokou({ nomCom: 'citation', categorie: 'Fun' }, async (dest, zk, commandeOptions
         .then((response) => response.json())
         .then(async (quote) => {
           repondre(`╔══════════════════════════╗
-║   Zokou-md               ║
+║   ANONYMOUS              ║
 ╚══════════════════════════╝
 
 🎬 Anime: ${quote.anime}
 👤 Personnage: ${quote.character}
 💬 Citation: ${await traduire(quote.quote, { to: 'fr' })}
 
-Propulsé par Zokou-MD`);
+Propulsé par ANONYMOUS`);
         });
     } catch (e) {
-      repondre('Erreur lors de la génération de la citation : ' + e.message);
+      repondre('Error generating quote: ' + e.message);
     }
   } else {
     const query = arg.join(' ');
@@ -34,17 +34,17 @@ Propulsé par Zokou-MD`);
         .then((response) => response.json())
         .then(async (quote) => {
           repondre(`╔══════════════════════════╗
-║   Zokou-md               ║
+║   ANONYMOUS              ║
 ╚══════════════════════════╝
 
 🎬 Anime: ${quote.anime}
 👤 Personnage: ${quote.character}
 💬 Citation: ${await traduire(quote.quote, { to: 'fr' })}
 
-Propulsé par Zokou-MD`);
+Propulsé par ANONYMOUS`);
         });
     } catch (e) {
-      repondre('Erreur lors de la génération de la citation : ' + e.message);
+      repondre('Error generating quote: ' + e.message);
     }
   }
 });

@@ -10,18 +10,18 @@ async function events(nomCom) {
 
         if (verifAdmin || superUser) {
             if (!arg[0] || arg.join(' ') === ' ') {
-                repondre(nomCom + ' ' + ' oui pour activer et ' + ' ' + nomCom + ' ' + 'non pour désactiver');
+                repondre(nomCom + ' ' + ' oui pour enable et ' + ' ' + nomCom + ' ' + "'no' to disable");
             } else {
                 if (arg[0] === 'oui' || arg[0] === 'non') {
                     // Correction de l'erreur ici : arg[non] à arg[0]
                     await attribuerUnevaleur(dest, nomCom, arg[0]);
-                    repondre( nomCom + " a été actualisé sur " + arg[0]);
+                    repondre( nomCom + " has been updated to " + arg[0]);
                 } else {
-                    repondre('oui pour activer et non pour désactiver');
+                    repondre("use 'yes' to enable and 'no' to disable");
                 }
             }
         } else {
-            repondre('Vous ne pouvez pas utiliser cette commande');
+            repondre('You cannot use this command');
         }
     });
 }

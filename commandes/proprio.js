@@ -6,7 +6,7 @@ const {zokou} =require("../framework/zokou")
 
 
 
-zokou({nomCom:"redemarrer",categorie:"Mods",reaction:"👨🏿‍💼"},async(dest,z,com)=>{
+zokou({nomCom:"restart",categorie: "Mods",reaction:"👨🏿‍💼"},async(dest,z,com)=>{
 
 
   
@@ -14,12 +14,12 @@ const{repondre,ms,dev,superUser}=com;
 
   if(!superUser)
   {
-    return repondre("Cette commande est réservée au propriétaire du bot");
+    return repondre("This command is reserved for the bot owner");
   }
 
   const {exec}=require("child_process") ;
 
-    repondre("* Redémarrage du bot en cour ...*");
+    repondre("* Restarting bot...*");
 
   exec("pm2 restart all");
   

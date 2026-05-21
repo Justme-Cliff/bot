@@ -14,7 +14,7 @@ zokou({
 async (origineMessage, zk, commandeOptions) => {
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes uniquement`) ; return ;}
+   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
    
     let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
@@ -43,7 +43,7 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes uniquement`) ; return ;}
+   if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
@@ -71,7 +71,7 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes uniquement`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
@@ -99,7 +99,7 @@ async (origineMessage, zk, commandeOptions) => {
   
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes uniquement`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
@@ -127,7 +127,7 @@ zokou({
 async (origineMessage, zk, commandeOptions) => {
   const { repondre, ms ,verifGroupe , superUser} = commandeOptions;
 
-  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes uniquement`) ; return ;}
+  if (!verifGroupe && !superUser ) { repondre(`Cette commande est reserver pour les groupes only`) ; return ;}
    
   let isHentaiGroupe = await hdb.checkFromHentaiList(origineMessage) ;
 
@@ -149,7 +149,7 @@ async (origineMessage, zk, commandeOptions) => {
 
        let i = Math.floor(Math.random() * length) ;
 
-      zk.sendMessage(origineMessage,{video :{url : videos[i].video_1}, caption : `*Titre :* ${videos[i].title} \n *Categorie :* ${videos[i].category}`},{quoted : ms})
+      zk.sendMessage(origineMessage,{video :{url : videos[i].video_1}, caption : `*Titre :* ${videos[i].title} \n *Category:* ${videos[i].category}`},{quoted : ms})
 
 
   } catch (error) {

@@ -4,13 +4,13 @@ const axios =require("axios");
 
 zokou({ nomCom: "lyrics",
         reaction: "✨",
-        categorie: "Recherche" }, async (dest, zk, commandeOptions) => {
+        categorie: "Search" }, async (dest, zk, commandeOptions) => {
     
     const { repondre, arg, ms } = commandeOptions;  
         
    try {
 
-    if (!arg || arg.length === 0) return repondre("Veuillez entrer un nom de musique");
+    if (!arg || arg.length === 0) return repondre("Please entrer un nom de musique");
 
     let  result  = await axios.get(`https://vihangayt.me/search/lyrics?q=${arg.join(' ')}`);
 

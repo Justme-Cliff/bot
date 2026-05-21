@@ -11,14 +11,14 @@ const { recupevents } = require('../bdd/welcome');
 const {exec}=require("child_process") ;
 
 
-zokou({ nomCom: "appel", categorie: "Groupe", reaction: "📣" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "tagall", categorie: "Group", reaction: "📣" }, async (dest, zk, commandeOptions) => {
 
   const { ms, repondre, arg, verifGroupe, nomGroupe, infosGroupe, nomAuteurMessage, verifAdmin, superUser } = commandeOptions
 
 
  
 
-  if (!verifGroupe) { repondre("✋🏿 ✋🏿cette commande est réservée aux groupes ❌"); return; }
+  if (!verifGroupe) { repondre("✋🏿 This command is for groops only ❌"); return; }
   if (!arg || arg === ' ') {
   mess = 'Aucun Message'
   } else {
@@ -27,7 +27,7 @@ zokou({ nomCom: "appel", categorie: "Groupe", reaction: "📣" }, async (dest, z
   let membresGroupe = verifGroupe ? await infosGroupe.participants : ""
   var tag = ""; 
   tag += `========================\n  
-        🌟 *Zokou-Md* 🌟
+        🌟 *ANONYMOUS* 🌟
 ========================\n
 👥 Groupe : ${nomGroupe} 🚀 
 👤 Auteur : *${nomAuteurMessage}* 👋 
@@ -53,20 +53,20 @@ zokou({ nomCom: "appel", categorie: "Groupe", reaction: "📣" }, async (dest, z
 
   zk.sendMessage(dest, { text: tag, mentions: membresGroupe.map((i) => i.id) }, { quoted: ms })
 
-   } else { repondre('commande reserver aux admins')}
+   } else { repondre('This command is for admins only')}
 
 });
 
 
-zokou({ nomCom: "lien", categorie: "Groupe", reaction: "🙋" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "link", categorie: "Group", reaction: "🙋" }, async (dest, zk, commandeOptions) => {
   const { repondre, nomGroupe, nomAuteurMessage, verifGroupe } = commandeOptions;
-  if (!verifGroupe) { repondre("wait bro , tu veux le lien de mon dm?"); return; };
+  if (!verifGroupe) { repondre("This command is for groops only, not DMs."); return; };
 
 
   var link = await zk.groupInviteCode(dest)
   var lien = `https://chat.whatsapp.com/${link}`;
 
-  let mess = `salut ${nomAuteurMessage} , voici le lien du groupe ${nomGroupe} \n
+  let mess = `hey ${nomAuteurMessage} , voici le lien of the group ${nomGroupe} \n
 
 Lien :${lien}`
   repondre(mess)
@@ -74,14 +74,14 @@ Lien :${lien}`
 
 });
 /** *nommer un membre comme admin */
-zokou({ nomCom: "nommer", categorie: "Groupe", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "rename", categorie: "Group", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
   let { repondre, msgRepondu, infosGroupe, auteurMsgRepondu, verifGroupe, auteurMessage, superUser, idBot } = commandeOptions;
   let membresGroupe = verifGroupe ? await infosGroupe.participants : ""
-  if (!verifGroupe) { return repondre("Pour les groupe uniquement"); }
+  if (!verifGroupe) { return repondre("Groops only"); }
 
   const met = await zk.groupMetadata(dest) ;
 
-  if(await recupevents(dest,'antipromote') == 'oui' && (met.author =! auteurMessage) )  { repondre('Vous avez pas droit de Nommer des participants car le antipromote est actif') ; return} ;
+  if(await recupevents(dest,'antipromote') == 'oui' && (met.author =! auteurMessage) )  { repondre('You cannot promote members because anti-promote is active') ; return} ;
 
 
   const verifMember = (user) => {
@@ -114,7 +114,7 @@ zokou({ nomCom: "nommer", categorie: "Groupe", reaction: "👨🏿‍💼" }, as
   let autAdmin = verifGroupe ? a.includes(auteurMessage) : false;
   zkad = verifGroupe ? a.includes(idBot) : false;
   try {
-    // repondre(verifZokouAdmin)
+    // repondre(verifBotAdmin)
 
     if (autAdmin || superUser) {
       if (msgRepondu) {
@@ -122,32 +122,32 @@ zokou({ nomCom: "nommer", categorie: "Groupe", reaction: "👨🏿‍💼" }, as
           if (membre) {
             if (admin == false) {
               var txt = `🎊🎊🎊  @${auteurMsgRepondu.split("@")[0]} est monté(e) en grade.\n
-                      il/elle a été nommé(e) administrateur du groupe.`
+                      il/elle a été nommé(e) administrateur of the group.`
               await zk.groupParticipantsUpdate(dest, [auteurMsgRepondu], "promote");
               zk.sendMessage(dest, { text: txt, mentions: [auteurMsgRepondu] })
-            } else { return repondre("Ce membre est déja administrateur du groupe.") }
+            } else { return repondre("This member is already an admin.") }
 
-          } else { return repondre("Cet utilisateur ne fait pas partir du groupe."); }
+          } else { return repondre("This user is not in the group."); }
         }
-        else { return repondre("Désolé je ne peut pas effectuer cette action car je ne suis pas administrateur du groupe .") }
+        else { return repondre("I can't do this — I'm not an admin of the group.") }
 
-      } else { repondre("veuiller taguer le membre à nommer"); }
-    } else { return repondre("Désolé je ne peut pas effectuer cette action car vous n'êtes pas administrateur du groupe .") }
-  } catch (e) { repondre("oups " + e) }
+      } else { repondre("Please tag the member to promote"); }
+    } else { return repondre("You are not an admin of this group.") }
+  } catch (e) { repondre("oops " + e) }
 
 })
 
 //fin nommer
 /** ***demettre */
 
-zokou({ nomCom: "demettre", categorie: "Groupe", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "demote", categorie: "Group", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
   let { repondre, msgRepondu, infosGroupe, auteurMsgRepondu, verifGroupe, auteurMessage, superUser, idBot } = commandeOptions;
   let membresGroupe = verifGroupe ? await infosGroupe.participants : ""
-  if (!verifGroupe) { return repondre("Pour les groupe uniquement"); }
+  if (!verifGroupe) { return repondre("Groops only"); }
 
   const met = await zk.groupMetadata(dest) ;
 
-  if(await recupevents(dest,'antidemote') == 'oui' && (met.author =! auteurMessage) )  { repondre('Vous avez pas droit de denommer des participants car le antidemote est actif') ; return} ;
+  if(await recupevents(dest,'antidemote') == 'oui' && (met.author =! auteurMessage) )  { repondre('You cannot demote members because anti-demote is active') ; return} ;
 
 
   const verifMember = (user) => {
@@ -180,7 +180,7 @@ zokou({ nomCom: "demettre", categorie: "Groupe", reaction: "👨🏿‍💼" }, 
   let autAdmin = verifGroupe ? a.includes(auteurMessage) : false;
   zkad = verifGroupe ? a.includes(idBot) : false;
   try {
-    // repondre(verifZokouAdmin)
+    // repondre(verifBotAdmin)
 
     if (autAdmin || superUser) {
       if (msgRepondu) {
@@ -188,21 +188,21 @@ zokou({ nomCom: "demettre", categorie: "Groupe", reaction: "👨🏿‍💼" }, 
           if (membre) {
             if (admin == false) {
 
-              repondre("Ce membre n'est pas un  administrateur du groupe.")
+              repondre("This member is not an admin.")
 
             } else {
-              var txt = `@${auteurMsgRepondu.split("@")[0]} a été  démis de ses fonctions d'administrateur du groupe..\n`
+              var txt = `@${auteurMsgRepondu.split("@")[0]} a été  démis de ses fonctions d'administrateur of the group..\n`
               await zk.groupParticipantsUpdate(dest, [auteurMsgRepondu], "demote");
               zk.sendMessage(dest, { text: txt, mentions: [auteurMsgRepondu] })
             }
 
-          } else { return repondre("Cet utilisateur ne fait pas partir du groupe."); }
+          } else { return repondre("This user is not in the group."); }
         }
-        else { return repondre("Désolé je ne peut pas effectuer cette action car je ne suis pas administrateur du groupe .") }
+        else { return repondre("I can't do this — I'm not an admin of the group.") }
 
-      } else { repondre("veuiller taguer le membre à démettre"); }
-    } else { return repondre("Désolé je ne peut pas effectuer cette action car vous n'êtes pas administrateur du groupe .") }
-  } catch (e) { repondre("oups " + e) }
+      } else { repondre("Please tag the member to demote"); }
+    } else { return repondre("You are not an admin of this group.") }
+  } catch (e) { repondre("oops " + e) }
 
 })
 
@@ -210,10 +210,10 @@ zokou({ nomCom: "demettre", categorie: "Groupe", reaction: "👨🏿‍💼" }, 
 
 /** ***fin démettre****  **/
 /** **retirer** */
-zokou({ nomCom: "retirer", categorie: "Groupe", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "kick", categorie: "Group", reaction: "👨🏿‍💼" }, async (dest, zk, commandeOptions) => {
   let { repondre, msgRepondu, infosGroupe, auteurMsgRepondu, verifGroupe, nomAuteurMessage, auteurMessage, superUser, idBot } = commandeOptions;
   let membresGroupe = verifGroupe ? await infosGroupe.participants : ""
-  if (!verifGroupe) { return repondre("Pour les groupe uniquement"); }
+  if (!verifGroupe) { return repondre("Groops only"); }
 
 
   const verifMember = (user) => {
@@ -246,7 +246,7 @@ zokou({ nomCom: "retirer", categorie: "Groupe", reaction: "👨🏿‍💼" }, a
   let autAdmin = verifGroupe ? a.includes(auteurMessage) : false;
   zkad = verifGroupe ? a.includes(idBot) : false;
   try {
-    // repondre(verifZokouAdmin)
+    // repondre(verifBotAdmin)
 
     if (autAdmin || superUser) {
       if (msgRepondu) {
@@ -255,7 +255,7 @@ zokou({ nomCom: "retirer", categorie: "Groupe", reaction: "👨🏿‍💼" }, a
             if (admin == false) {
               const gifLink = "https://raw.githubusercontent.com/djalega8000/Zokou-MD/main/media/remover.gif"
               var sticker = new Sticker(gifLink, {
-                pack: 'Zokou-Md', // The pack name
+                pack: 'ANONYMOUS', // The pack name
                 author: nomAuteurMessage, // The author name
                 type: StickerTypes.FULL, // The sticker type
                 categories: ['🤩', '🎉'], // The sticker category
@@ -265,20 +265,20 @@ zokou({ nomCom: "retirer", categorie: "Groupe", reaction: "👨🏿‍💼" }, a
               });
 
               await sticker.toFile("st.webp")
-              var txt = `@${auteurMsgRepondu.split("@")[0]} a été rétiré du groupe..\n`
+              var txt = `@${auteurMsgRepondu.split("@")[0]} a été rétiré of the group..\n`
             /*  zk.sendMessage(dest, { sticker: fs.readFileSync("st.webp") }, { quoted: ms.message.extendedTextMessage.contextInfo.stanzaId})*/
               await zk.groupParticipantsUpdate(dest, [auteurMsgRepondu], "remove");
               zk.sendMessage(dest, { text: txt, mentions: [auteurMsgRepondu] })
 
-            } else { repondre("Ce membre ne peut pas être rétirer car il est un  administrateur du groupe.") }
+            } else { repondre("This member cannot be removed because they are an admin.") }
 
-          } else { return repondre("Cet utilisateur ne fait pas partir du groupe."); }
+          } else { return repondre("This user is not in the group."); }
         }
-        else { return repondre("Désolé je ne peut pas effectuer cette action car je ne suis pas administrateur du groupe .") }
+        else { return repondre("I can't do this — I'm not an admin of the group.") }
 
-      } else { repondre("veuiller taguer le membre à rétirer"); }
-    } else { return repondre("Désolé je ne peut pas effectuer cette action car vous n'êtes pas administrateur du groupe .") }
-  } catch (e) { repondre("oups " + e) }
+      } else { repondre("Please tag the member to remove"); }
+    } else { return repondre("You are not an admin of this group.") }
+  } catch (e) { repondre("oops " + e) }
 
 })
 
@@ -286,12 +286,12 @@ zokou({ nomCom: "retirer", categorie: "Groupe", reaction: "👨🏿‍💼" }, a
 /** *****fin retirer */
 
 
-zokou({ nomCom: "supp", categorie: "Groupe",reaction:"🧹" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "delete", categorie: "Group",reaction:"🧹" }, async (dest, zk, commandeOptions) => {
 
   const { ms, repondre, verifGroupe,auteurMsgRepondu,idBot, msgRepondu, verifAdmin, superUser} = commandeOptions;
   
   if (!msgRepondu) {
-    repondre("Veuilez mentionner le Message à supprimer");
+    repondre("Please mention the message to delete");
     return;
   }
   if(superUser && auteurMsgRepondu==idBot )
@@ -316,7 +316,7 @@ zokou({ nomCom: "supp", categorie: "Groupe",reaction:"🧹" }, async (dest, zk, 
       id: ms.message.extendedTextMessage.contextInfo.stanzaId,
          }
          await zk.sendMessage(dest,{delete:key});return;
-             }catch(erreur){repondre("oups une erreur lors de la suppression du message "+e)}
+             }catch(erreur){repondre("oops une erreur lors de la suppression du message "+e)}
        } */
   }
 
@@ -342,16 +342,16 @@ zokou({ nomCom: "supp", categorie: "Groupe",reaction:"🧹" }, async (dest, zk, 
          
          await zk.sendMessage(dest,{delete:key});return;
 
-             }catch(e){repondre("J'ai besoins des droit d'administration")}
+             }catch(e){repondre("I need admin rights")}
                     
                       
-               }else{repondre("Désolé vous n'etes pas administrateur du groupe.")}
+               }else{repondre("You are not an admin of this group.")}
           }
 });
 
-zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "info", categorie: "Group" }, async (dest, zk, commandeOptions) => {
   const { ms, repondre, verifGroupe, mybotpic } = commandeOptions;
-  if (!verifGroupe) { repondre("commande réservée au groupe uniquement"); return };
+  if (!verifGroupe) { repondre("This command is for groups only"); return };
 
  try { ppgroup = await zk.profilePictureUrl(dest ,'image') ; } catch { ppgroup = mybotpic()}
 
@@ -362,7 +362,7 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
     let mess = {
       image: { url: ppgroup },
-      caption:  `*━━━━『Info du groupe』━━━━*\n\n*🎐Nom:* ${info.subject}\n\n*🔩ID du Groupe:* ${dest}\n\n*🔍Desc:* \n\n${info.desc}`
+      caption:  `*━━━━『Info of the group』━━━━*\n\n*🎐Nom:* ${info.subject}\n\n*🔩Group ID:* ${dest}\n\n*🔍Description:* \n\n${info.desc}`
     }
 
 
@@ -373,7 +373,7 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
  //------------------------------------antilien-------------------------------
 
- zokou({ nomCom: "antilien", categorie: "Groupe", reaction: "🔗" }, async (dest, zk, commandeOptions) => {
+ zokou({ nomCom: "antilink", categorie: "Group", reaction: "🔗" }, async (dest, zk, commandeOptions) => {
 
 
   var { repondre, arg, verifGroupe, superUser, verifAdmin } = commandeOptions;
@@ -381,32 +381,32 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
   
   if (!verifGroupe) {
-    return repondre("*uniquement pour les groupes*");
+    return repondre("*Groups only*");
   }
   
   if( superUser || verifAdmin) {
     const enetatoui = await verifierEtatJid(dest)
     try {
-      if (!arg || !arg[0] || arg === ' ') { repondre("*antilien oui* pour activer l'antilien\n*antilien non* pour desactiver l'antilien\n*antilien action/retier* pour retirer retirer directement sans preavis\n*antilien action/warn* pour donner des avertissement\n*antilien action/supp* pour supprimer uniquement le lien sans toutes fois sanctionner\n\nNotez que par defaut l'antilien est reglé sur supp") ; return};
+      if (!arg || !arg[0] || arg === ' ') { repondre("*antilien oui* pour enable l'antilien\n*antilien non* pour desenable l'antilien\n*antilien action/retier* pour retirer retirer directement sans preavis\n*antilien action/warn* pour donner des warning\n*antilien action/supp* pour supprimer only le lien sans toutes fois sanctionner\n\nNotez que par defaut l'antilien est reglé sur supp") ; return};
      
       if(arg[0] === 'oui') {
 
       
-       if(enetatoui ) { repondre("l'antilien est deja activer pour se groupe")
+       if(enetatoui ) { repondre("l'antilien est deja enable pour se groupe")
                     } else {
                   await ajouterOuMettreAJourJid(dest,"oui");
                 
-              repondre("l'antilien est activer avec succes") }
+              repondre("l'antilien est enable successfully") }
      
             } else if (arg[0] === "non") {
 
               if (enetatoui) { 
                 await ajouterOuMettreAJourJid(dest , "non");
 
-                repondre("L'antilien a été desactivé avec succes");
+                repondre("L'antilien a été desactivé successfully");
                 
               } else {
-                repondre("l'antilien n'est pas activer pour ce groupe");
+                repondre("l'antilien n'est pas enable pour ce groupe");
               }
             } else if (arg.join('').split("/")[0] === 'action') {
 
@@ -426,7 +426,7 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
                
             
 
-            } else { repondre("*antilien oui* pour activer l'antilien\n*antilien non* pour desactiver l'antilien\n*antilien action/retier* pour retirer retirer directement sans preavis\n*antilien action/warn* pour donner des avertissement\n*antilien action/supp* pour supprimer uniquement le lien sans toutes fois sanctionner\n\nNotez que par defaut l'antilien est reglé sur supp") }
+            } else { repondre("*antilien oui* pour enable l'antilien\n*antilien non* pour desenable l'antilien\n*antilien action/retier* pour retirer retirer directement sans preavis\n*antilien action/warn* pour donner des warning\n*antilien action/supp* pour supprimer only le lien sans toutes fois sanctionner\n\nNotez que par defaut l'antilien est reglé sur supp") }
 
       
     } catch (error) {
@@ -443,7 +443,7 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
  //------------------------------------antibot-------------------------------
 
- zokou({ nomCom: "antibot", categorie: "Groupe", reaction: "🔗" }, async (dest, zk, commandeOptions) => {
+ zokou({ nomCom: "antibot", categorie: "Group", reaction: "🔗" }, async (dest, zk, commandeOptions) => {
 
 
   var { repondre, arg, verifGroupe, superUser, verifAdmin } = commandeOptions;
@@ -451,32 +451,32 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
   
   if (!verifGroupe) {
-    return repondre("*uniquement pour les groupes*");
+    return repondre("*Groups only*");
   }
   
   if( superUser || verifAdmin) {
     const enetatoui = await atbverifierEtatJid(dest)
     try {
-      if (!arg || !arg[0] || arg === ' ') { repondre("*antibot oui* pour activer l'antibot\n*antibot non* pour desactiver l'antibot\n*antibot action/retier* pour retirer retirer directement sans preavis\n*antibot action/warn* pour donner des avertissement\n*antibot action/supp* pour supprimer uniquement le message du bot sans toutes fois sanctionner\n\nNotez que par defaut l'antibot est reglé sur supp") ; return};
+      if (!arg || !arg[0] || arg === ' ') { repondre("*antibot oui* pour enable l'antibot\n*antibot non* pour desenable l'antibot\n*antibot action/retier* pour retirer retirer directement sans preavis\n*antibot action/warn* pour donner des warning\n*antibot action/supp* pour supprimer only le message of the bot sans toutes fois sanctionner\n\nNotez que par defaut l'antibot est reglé sur supp") ; return};
      
       if(arg[0] === 'oui') {
 
       
-       if(enetatoui ) { repondre("l'antibot est deja activer pour se groupe")
+       if(enetatoui ) { repondre("l'antibot est deja enable pour se groupe")
                     } else {
                   await atbajouterOuMettreAJourJid(dest,"oui");
                 
-              repondre("l'antibot est activer avec succes") }
+              repondre("l'antibot est enable successfully") }
      
             } else if (arg[0] === "non") {
 
               if (enetatoui) { 
                 await atbajouterOuMettreAJourJid(dest , "non");
 
-                repondre("L'antibot a été desactivé avec succes");
+                repondre("L'antibot a été desactivé successfully");
                 
               } else {
-                repondre("l'antibot n'est pas activer pour ce groupe");
+                repondre("l'antibot n'est pas enable pour ce groupe");
               }
             } else if (arg.join('').split("/")[0] === 'action') {
 
@@ -494,7 +494,7 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
          
 
-            } else repondre("*antibot oui* pour activer l'antibot\n*antibot non* pour desactiver l'antibot\n*antibot action/retier* pour retirer  directement sans preavis\n*antibot action/warn* pour donner des avertissement\n*antibot action/supp* pour supprimer uniquement le message du bot sans toutes fois sanctionner\n\nNotez que par defaut l'antibot est reglé sur supp")
+            } else repondre("*antibot oui* pour enable l'antibot\n*antibot non* pour desenable l'antibot\n*antibot action/retier* pour retirer  directement sans preavis\n*antibot action/warn* pour donner des warning\n*antibot action/supp* pour supprimer only le message of the bot sans toutes fois sanctionner\n\nNotez que par defaut l'antibot est reglé sur supp")
 
       
     } catch (error) {
@@ -508,11 +508,11 @@ zokou({ nomCom: "info", categorie: "Groupe" }, async (dest, zk, commandeOptions)
 
 //----------------------------------------------------------------------------
 
-zokou({ nomCom: "groupe", categorie: "Groupe" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "groupinfo", categorie: "Group" }, async (dest, zk, commandeOptions) => {
 
   const { repondre, verifGroupe, verifAdmin, superUser, arg } = commandeOptions;
 
-  if (!verifGroupe) { repondre("commande reserver au groupe uniquement"); return };
+  if (!verifGroupe) { repondre("commande reserver for the group only"); return };
   if (superUser || verifAdmin) {
    
     if (!arg[0]) { repondre('Consigne :\n\nTaper groupe ouvrir ou fermer'); return; }
@@ -524,7 +524,7 @@ zokou({ nomCom: "groupe", categorie: "Groupe" }, async (dest, zk, commandeOption
       break;
     case "fermer":
       await zk.groupSettingUpdate(dest, 'announcement');
-      repondre('Groupe fermer avec succes');
+      repondre('Groupe fermer successfully');
       break;
     default: repondre("N'inventez pas d'option svp")
   }
@@ -534,63 +534,52 @@ zokou({ nomCom: "groupe", categorie: "Groupe" }, async (dest, zk, commandeOption
 
 });
 
-zokou({ nomCom: "bye", categorie: "Mods" }, async (dest, zk, commandeOptions) => {
 
-  const { repondre, verifGroupe, superUser } = commandeOptions;
-  if (!verifGroupe) { repondre("commande reserver au groupe uniquement"); return };
-  if (!superUser) {
-    repondre("commande reservée au proprietaire du bot");
-    return;
-  }
-   repondre('sayonnara') ;
-  await zk.groupLeave(dest)
-});
-
-zokou({ nomCom: "gnom", categorie: "Groupe" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "setname", categorie: "Group" }, async (dest, zk, commandeOptions) => {
 
   const { arg, repondre, verifAdmin } = commandeOptions;
 
   if (!verifAdmin) {
-    repondre("commande reservée au admi,istrateurs du groupe");
+    repondre("commande reservée au admi,istrateurs of the group");
     return;
   };
   if (!arg[0]) {
-    repondre("Veiller entrer le nom du groupe svp");
+    repondre("Veiller entrer le nom of the group svp");
     return;
   };
    const nom = arg.join(' ')
   await zk.groupUpdateSubject(dest, nom);
-    repondre(`nom du groupe actualiser: *${nom}*`)
+    repondre(`nom of the group actualiser: *${nom}*`)
 
  
 }) ;
 
-zokou({ nomCom: "gdesc", categorie: "Groupe" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "setdesc", categorie: "Group" }, async (dest, zk, commandeOptions) => {
 
   const { arg, repondre, verifAdmin } = commandeOptions;
 
   if (!verifAdmin) {
-    repondre("commande reservée au admi,istrateurs du groupe");
+    repondre("commande reservée au admi,istrateurs of the group");
     return;
   };
   if (!arg[0]) {
-    repondre("Veiller entrer la description du groupe svp");
+    repondre("Veiller entrer la description of the group svp");
     return;
   };
    const nom = arg.join(' ')
   await zk.groupUpdateDescription(dest, nom);
-    repondre(`description  du groupe actualiser: *${nom}*`)
+    repondre(`description  of the group actualiser: *${nom}*`)
 
  
 }) ;
 
 
-zokou({ nomCom: "gpp", categorie: "Groupe" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "grouppic", categorie: "Group" }, async (dest, zk, commandeOptions) => {
 
   const { repondre, msgRepondu, verifAdmin } = commandeOptions;
 
   if (!verifAdmin) {
-    repondre("commande reservée au admi,istrateurs du groupe");
+    repondre("commande reservée au admi,istrateurs of the group");
     return;
   }; 
   if (msgRepondu.imageMessage) {
@@ -610,13 +599,13 @@ zokou({ nomCom: "gpp", categorie: "Groupe" }, async (dest, zk, commandeOptions) 
 });
 
 /////////////
-/* zokou({nomCom:"annonce",categorie:"Groupe",reaction:"🎤"},async(dest,zk,commandeOptions)=>{
+/* zokou({nomCom:"annonce",categorie: "Group",reaction:"🎤"},async(dest,zk,commandeOptions)=>{
 
 
 const {ms,repondre,msgRepondu,verifGroupe,prefixe,arg}=commandeOptions;
 
 
-if(!verifGroupe){return repondre("Pour les groupes uniquement ⛔️");}
+if(!verifGroupe){return repondre("Pour les groupes only ⛔️");}
 
 const infoGroupe=verifGroupe?await zk.groupMetadata(dest).catch((e)=>{console.log(e);}):"";
 
@@ -699,14 +688,14 @@ if(isImgRpd)
 } else { repondre("que dois-je annoncer svp") }
 
 
-}catch(e){return repondre("oups une erreur : "+e);}
+}catch(e){return repondre("oops une error: "+e);}
 
 
 });
  */
 
 
-zokou({nomCom:"annonce",categorie:"Groupe",reaction:"🎤"},async(dest,zk,commandeOptions)=>{
+zokou({nomCom:"announce",categorie: "Group",reaction:"🎤"},async(dest,zk,commandeOptions)=>{
 
 
   const {repondre,msgRepondu,verifGroupe,arg ,verifAdmin , superUser}=commandeOptions;
@@ -772,7 +761,7 @@ zokou({nomCom:"annonce",categorie:"Groupe",reaction:"🎤"},async(dest,zk,comman
         let media  = await zk.downloadAndSaveMediaMessage(msgRepondu.stickerMessage)
 
         let stickerMess = new Sticker(media, {
-          pack: 'Zokou-tag',
+          pack: 'ANONYMOUS',
           type: StickerTypes.CROPPED,
           categories: ["🤩", "🎉"],
           id: "12345",
@@ -812,7 +801,7 @@ zokou({nomCom:"annonce",categorie:"Groupe",reaction:"🎤"},async(dest,zk,comman
 });
 
 
-zokou({ nomCom: "apk", reaction: "✨", categorie: "Recherche" }, async (dest, zk, commandeOptions) => {
+zokou({ nomCom: "apk", reaction: "✨", categorie: "Search" }, async (dest, zk, commandeOptions) => {
   const { repondre, arg, ms } = commandeOptions;
 
   try {
@@ -824,7 +813,7 @@ zokou({ nomCom: "apk", reaction: "✨", categorie: "Recherche" }, async (dest, z
     const searchResults = await search(appName);
 
     if (searchResults.length === 0) {
-      return repondre("*Application non existante, veuillez entrer un autre nom*");
+      return repondre("*Application non existante, please entrer un autre nom*");
     }
 
     const appData = await download(searchResults[0].id);
@@ -836,7 +825,7 @@ zokou({ nomCom: "apk", reaction: "✨", categorie: "Recherche" }, async (dest, z
 
     const downloadLink = appData.dllink;
     const captionText =
-      "『 *Zokou-Md App* 』\n\n*Nom :* " + appData.name +
+      "『 *ANONYMOUS App* 』\n\n*Nom :* " + appData.name +
       "\n*Id :* " + appData["package"] +
       "\n*Dernière MAJ :* " + appData.lastup +
       "\n*Taille :* " + appData.size +
@@ -886,7 +875,7 @@ zokou({
 
       const {arg , ms , repondre , verifAdmin , superUser } = commandeOptions ;
 
-      if (!verifAdmin) { repondre('Vous n\'etes pas administrateur du groupe') ; return}
+      if (!verifAdmin) { repondre('Vous n\'etes pas administrateur of the group') ; return}
 
       group_cron = await cron.getCronById(dest) ;
       
@@ -942,7 +931,7 @@ Exemple automute 9:30
           }) ;
 
         } else {
-            repondre('Veuillez entrer une heure valide avec l\'heure et la minute separer par :') ;
+            repondre('Please entrer une heure valide avec l\'heure et la minute separer par :') ;
         }
 
 
@@ -957,7 +946,7 @@ Exemple automute 9:30
 
     const {arg , ms , repondre , verifAdmin , superUser } = commandeOptions ;
 
-    if (!verifAdmin) { repondre('Vous n\'etes pas administrateur du groupe') ; return}
+    if (!verifAdmin) { repondre('Vous n\'etes pas administrateur of the group') ; return}
 
     group_cron = await cron.getCronById(dest) ;
     
@@ -1017,7 +1006,7 @@ Exemple l'autounmute 7:30
         }) ;
 
       } else {
-          repondre('Veuillez entrer une heure valide avec l\'heure et la minute separer par :') ;
+          repondre('Please entrer une heure valide avec l\'heure et la minute separer par :') ;
       }
 
 
@@ -1031,13 +1020,13 @@ zokou({
   categorie : 'Groupe'
 } , async (dest,zk,commandeOptions) => {
 
-  const {arg , ms , repondre , verifAdmin , superUser , verifZokouAdmin } = commandeOptions ;
+  const {arg , ms , repondre , verifAdmin , superUser , verifBotAdmin } = commandeOptions ;
 
   if (verifAdmin || superUser) {
 
-    if(!verifZokouAdmin){ repondre('Vous j\'ai besoin des droits d\'adiministration pour effectuer cette commande') ; return ;}
+    if(!verifBotAdmin){ repondre('I need admin rights to perform this command') ; return ;}
 
-    if (!arg || arg.length == 0) { repondre('Veuillez entrer l\'indicatif du pays dont les membres seront retirer') ; return ;}
+    if (!arg || arg.length == 0) { repondre('Please entrer l\'indicatif du pays dont les membres seront retirer') ; return ;}
 
       let metadata = await zk.groupMetadata(dest) ;
 
@@ -1052,7 +1041,7 @@ zokou({
       }
 
   } else {
-    repondre('Gomen vous etes pas administrateurs du groupe')
+    repondre('Gomen vous etes pas administrateurs of the group')
   }
 
 
@@ -1066,7 +1055,7 @@ zokou({
   
     const {arg , ms , repondre , verifAdmin , superUser } = commandeOptions ;
 
-  if(!verifAdmin) { repondre('Desoler vous pouvez pas autoriser les contenues nsfw sans etre administrateur du groupe') ; return}
+  if(!verifAdmin) { repondre('Desoler vous pouvez pas autoriser les contenues nsfw sans etre administrateur of the group') ; return}
 
       let hbd = require('../bdd/hentai') ;
 

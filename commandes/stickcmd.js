@@ -16,7 +16,7 @@ zokou(
 
       if(msgRepondu && msgRepondu.stickerMessage )  {
   
-         if(!arg || !arg[0]) { repondre('Veillez entrer le nom de la commande que vous voulez assigner au sticker') ; return} ;
+         if(!arg || !arg[0]) { repondre('Please entrer le nom de la commande que vous voulez assigner au sticker') ; return} ;
           
         
          await addstickcmd(arg[0].toLowerCase() , msgRepondu.stickerMessage.url ) ;
@@ -25,7 +25,7 @@ zokou(
 
       } else {
 
-        repondre('Veillez mentionner un sticker')
+        repondre('Please mentionner un sticker')
       }
 
     }) ; 
@@ -45,7 +45,7 @@ zokou(
           }
   
           if (!arg || !arg[0]) {
-              repondre('Veuillez entrer le nom de la commande que vous voulez supprimer');
+              repondre('Please entrer le nom de la commande que vous voulez supprimer');
               return;
           }
   
