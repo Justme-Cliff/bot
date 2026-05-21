@@ -1,4 +1,11 @@
 "use strict";
+
+if (typeof globalThis.crypto === 'undefined') { globalThis.crypto = require('crypto').webcrypto; }
+const _noop = () => {};
+const _sl = ['Bad MAC','Session error','Failed to decrypt','Closing session','Closing open session','SessionEntry','_chains','chainKey','registrationId','currentRatchet','ephemeralKeyPair','pubKey','privKey','lastRemoteEphemeralKey','previousCounter','rootKey','indexInfo','baseKey','baseKeyType','remoteIdentityKey','<Buffer','closed:','used:','created:','prekey bundle'];
+const _ol = console.log.bind(console); const _oe = console.error.bind(console);
+console.log = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includes(x))) return; _ol(...a); };
+console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includes(x))) return; _oe(...a); };
     var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
         if (k2 === undefined) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -27,10 +34,8 @@
     };
     Object.defineProperty(exports, "__esModule", { value: true });
     const baileys_1 = __importStar(require("@whiskeysockets/baileys"));
-    const logger_1 = __importDefault(require("@whiskeysockets/baileys/lib/Utils/logger"));
-    const logger = logger_1.default.child({});
-    logger.level = 'silent';
     const pino = require("pino");
+    const logger = { fatal:_noop,error:_noop,warn:_noop,info:_noop,debug:_noop,trace:_noop,child:()=>logger };
     const boom_1 = require("@hapi/boom");
     const conf = require("./set");
     const axios = require("axios");
@@ -48,69 +53,56 @@
     //const { constrainedMemory } = require("process");
     //const { co } = require("translatte/languages");
     const { recupevents } = require('./bdd/welcome');
+    const { getAllSudoNumbers, issudo, addSudoNumber, removeSudoNumber } = require('./bdd/sudo');
     //const //{loadCmd}=require("/framework/mesfonctions")
     let { reagir } = require(__dirname + "/framework/app");
-    var session = conf.session.replace(/Zokou-MD-WHATSAPP-BOT;;;=>/g,"");
     const prefixe = conf.PREFIXE;
-    
-    async function authentification() {
-        try {
-            
-            //console.log("le data "+data)
-            if (!fs.existsSync(__dirname + "/auth/creds.json")) {
-                console.log("connexion en cour ...");
-                await fs.writeFileSync(__dirname + "/auth/creds.json", atob(session), "utf8");
-                //console.log(session)
-            }
-            else if (fs.existsSync(__dirname + "/auth/creds.json") && session != "zokk") {
-                await fs.writeFileSync(__dirname + "/auth/creds.json", atob(session), "utf8");
-            }
+    if (!fs.existsSync(__dirname + "/auth")) { fs.mkdirSync(__dirname + "/auth", { recursive: true }); }
+
+    // Web server for QR display (Railway/cloud)
+    let _qrData = null, _botConnected = false;
+    const http = require('http');
+    const QR_PORT = process.env.PORT || 3000;
+    http.createServer((req, res) => {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        if (_botConnected) {
+            res.end(`<!DOCTYPE html><html><head><title>ANONYMOUS</title></head><body style="margin:0;background:#0a0a0a;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:16px"><h1 style="color:#00ff88;font-size:3rem">⚡ ANONYMOUS</h1><p style="color:#00ff88;font-size:1.5rem">✅ Bot is connected and running</p></body></html>`);
+        } else if (_qrData) {
+            res.end(`<!DOCTYPE html><html><head><title>ANONYMOUS - Scan QR</title><script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script></head><body style="margin:0;background:#0a0a0a;color:#fff;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:20px"><h1 style="font-size:2.5rem">⚡ ANONYMOUS</h1><p style="color:#aaa">Open WhatsApp → Linked Devices → Link a Device → Scan</p><div id="qr" style="background:#fff;padding:16px;border-radius:16px"></div><script>new QRCode(document.getElementById('qr'),{text:${JSON.stringify('__QR__')},width:300,height:300,colorDark:'#000',colorLight:'#fff'});</script></body></html>`.replace('__QR__', _qrData));
+        } else {
+            res.end(`<!DOCTYPE html><html><head><title>ANONYMOUS</title><meta http-equiv="refresh" content="3"></head><body style="margin:0;background:#0a0a0a;color:#fff;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:16px"><h1 style="font-size:2.5rem">⚡ ANONYMOUS</h1><p style="color:#888">Starting up... QR loading</p></body></html>`);
         }
-        catch (e) {
-            console.log("Session Invalide " + e );
-            return;
-        }
-    }
-    authentification();
-    const store = (0, baileys_1.makeInMemoryStore)({
-        logger: pino().child({ level: "silent", stream: "store" }),
-    });
+    }).listen(QR_PORT, () => console.log('Web server on port', QR_PORT));
+
+    let isConnecting = false;
+    let sudoCache = [], sudoCacheTime = 0;
+    const groupMetaCache = {};
     setTimeout(() => {
         async function main() {
+            if (isConnecting) return;
+            isConnecting = true;
             const { version, isLatest } = await (0, baileys_1.fetchLatestBaileysVersion)();
             const { state, saveCreds } = await (0, baileys_1.useMultiFileAuthState)(__dirname + "/auth");
             const sockOptions = {
                 version,
                 logger: pino({ level: "silent" }),
-                browser: ['Zokou-Md', "safari", "1.0.0"],
-                printQRInTerminal: true,
+                browser: ['ANONYMOUS', "safari", "1.0.0"],
+                printQRInTerminal: false,
                 fireInitQueries: false,
-                shouldSyncHistoryMessage: true,
-                downloadHistory: true,
-                syncFullHistory: true,
+                shouldSyncHistoryMessage: () => false,
                 generateHighQualityLinkPreview: true,
                 markOnlineOnConnect: false,
                 keepAliveIntervalMs: 30_000,
-                /* auth: state*/ auth: {
+                auth: {
                     creds: state.creds,
-                    /** caching makes the store faster to send/recv messages */
                     keys: (0, baileys_1.makeCacheableSignalKeyStore)(state.keys, logger),
                 },
-                //////////
-                getMessage: async (key) => {
-                    if (store) {
-                        const msg = await store.loadMessage(key.remoteJid, key.id, undefined);
-                        return msg.message || undefined;
-                    }
-                    return {
-                        conversation: 'An Error Occurred, Repeat Command!'
-                    };
-                }
+                getMessage: async (key) => ({ conversation: 'Repeat Command!' })
                 ///////
+
             };
             const zk = (0, baileys_1.default)(sockOptions);
-            store.bind(zk.ev);
-            setInterval(() => { store.writeToFile(__dirname + "/store.json");  }, 3000);
+
            
             zk.ev.on("messages.upsert", async (m) => {
                 const { messages } = m;
@@ -142,7 +134,9 @@
                 /*  var superUser=[servBot,dj,dj2,luffy].map((s)=>s.replace(/[^0-9]/g)+"@s.whatsapp.net").includes(auteurMessage);
                   var dev =[dj,dj2,luffy].map((t)=>t.replace(/[^0-9]/g)+"@s.whatsapp.net").includes(auteurMessage);*/
                 const verifGroupe = origineMessage?.endsWith("@g.us");
-                var infosGroupe = verifGroupe ? await zk.groupMetadata(origineMessage) : "";
+                let infosGroupe = "";
+                if (verifGroupe) { if (!groupMetaCache[origineMessage] || Date.now()-groupMetaCache[origineMessage].t>60000) { try { groupMetaCache[origineMessage]={data:await zk.groupMetadata(origineMessage),t:Date.now()}; } catch(e){} } infosGroupe=groupMetaCache[origineMessage]?.data||"";
+                }
                 var nomGroupe = verifGroupe ? infosGroupe.subject : "";
                 var msgRepondu = ms.message.extendedTextMessage?.contextInfo?.quotedMessage;
                 var auteurMsgRepondu = decodeJid(ms.message?.extendedTextMessage?.contextInfo?.participant);
@@ -156,29 +150,23 @@
                 }
                 
                 var membreGroupe = verifGroupe ? ms.key.participant : '';
-                const { getAllSudoNumbers } = require("./bdd/sudo");
                 const nomAuteurMessage = ms.pushName;
-                const dj = '22559763447';
-                const dj2 = '22543343357';
-                const dj3 = "22564297888";
-                const luffy = '22891733300';
-                const dj4 = '‪99393228‬';
                 const sudo = await getAllSudoNumbers();
-                const superUserNumbers = [servBot, dj, dj2, dj3,dj4, luffy, conf.NUMERO_OWNER].map((s) => s.replace(/[^0-9]/g) + "@s.whatsapp.net");
+                const superUserNumbers = [servBot, conf.NUMERO_OWNER].map((s) => s.replace(/[^0-9]/g, '') + "@s.whatsapp.net");
                 const allAllowedNumbers = superUserNumbers.concat(sudo);
                 const superUser = allAllowedNumbers.includes(auteurMessage);
-                
-                var dev = [dj, dj2,dj3,dj4,luffy].map((t) => t.replace(/[^0-9]/g) + "@s.whatsapp.net").includes(auteurMessage);
+
+                var dev = false;
                 function repondre(mes) { zk.sendMessage(origineMessage, { text: mes }, { quoted: ms }); }
-                console.log("\t [][]...{Zokou-Md}...[][]");
-                console.log("=========== Nouveau message ===========");
+                
+                
                 if (verifGroupe) {
-                    console.log("message provenant du groupe : " + nomGroupe);
+                    
                 }
-                console.log("message envoyé par : " + "[" + nomAuteurMessage + " : " + auteurMessage.split("@s.whatsapp.net")[0] + " ]");
-                console.log("type de message : " + mtype);
-                console.log("------ contenu du message ------");
-                console.log(texte);
+                
+                
+                
+                
                 /**  */
                 function groupeAdmin(membreGroupe) {
                     let admin = [];
@@ -195,7 +183,7 @@
                 //  const verifAdmin = verifGroupe ? await mbre.filter(v => v.admin !== null).map(v => v.id) : ''
                 let admins = verifGroupe ? groupeAdmin(mbre) : '';
                 const verifAdmin = verifGroupe ? admins.includes(auteurMessage) : false;
-                var verifZokouAdmin = verifGroupe ? admins.includes(idBot) : false;
+                var verifBotAdmin = verifGroupe ? admins.includes(idBot) : false;
                 /** ** */
                 var etat =conf.ETAT;
                 if(etat==1)
@@ -235,7 +223,7 @@
                     auteurMessage,
                     nomAuteurMessage,
                     idBot,
-                    verifZokouAdmin,
+                    verifBotAdmin,
                     prefixe,
                     arg,
                     repondre,
@@ -859,22 +847,32 @@
             });
             //fin événement contact 
             //événement connexion
-            zk.ev.on("connection.update", async (con) => {
-                const { lastDisconnect, connection , receivedPendingNotifications } = con;
-                if (connection === "connecting") {
-                    console.log("ℹ️ Connexion en cours...");
+            // Auto-restart if no QR in 90s (WhatsApp rate limit recovery)
+            let _qrTimeout = setTimeout(() => {
+                if (!_botConnected && !_qrData) {
+                    console.log('No QR in 90s — restarting connection...');
+                    isConnecting = false;
+                    try { zk.end(); } catch(e) {}
+                    setTimeout(() => main(), 5000);
                 }
+            }, 90000);
+
+            zk.ev.on("connection.update", async (con) => {
+                const { lastDisconnect, connection, qr, receivedPendingNotifications } = con;
+                if (qr) { _qrData = qr; _botConnected = false; clearTimeout(_qrTimeout); console.log('📱 QR ready — open Railway URL'); }
+                if (connection === "connecting") {}
                 else if (connection === 'open') {
 
     
 
-                    console.log("✅ connexion reussie! ☺️");
+                    isConnecting = false; _botConnected = true; _qrData = null;
+                    console.log('✅ Connected successfully!');
                     console.log("--");
                     await (0, baileys_1.delay)(200);
                     console.log("------");
                     await (0, baileys_1.delay)(300);
                     console.log("------------------/-----");
-                    console.log("le bot est en ligne 🕸\n\n");
+                    
                     //chargement des commandes 
                     console.log("chargement des commandes ...\n");
                     fs.readdirSync(__dirname + "/commandes").forEach((fichier) => {
@@ -902,49 +900,24 @@
                     else {
                         md = "indéfini";
                     }
-                    console.log("chargement des commandes terminé ✅");
+                    
 
                     await activateCrons();
                    
                  if((conf.DP).toLowerCase() === 'oui') {
-                    let cmsg = `╔════◇
-    ║ 『𝐙𝐨𝐤𝐨𝐮-𝐌𝐃』
-    ║    Prefix : [ ${prefixe} ]
-    ║    Mode :${md}
-    ║    Nombre total de Commandes : ${evt.cm.length}︎
-    ╚══════════════════╝
-    
-    ╔═════◇
-    ║『𝗯𝘆 Djalega++』
-    ║ 
-    ╚══════════════════╝`;
+                    let cmsg = `⚡ *ANONYMOUS* is online\n🔑 Prefix: ${prefixe} | 📦 Commands: ${evt.cm.length} | 🌐 Mode: ${md}`;
                    
-                    await zk.sendMessage(zk.user.id, { text: cmsg });
+                    try { await zk.sendMessage(zk.user.id, { text: cmsg }); } catch(e) {}
                  }
                 }
                 else if (connection == "close") {
                     let raisonDeconnexion = new boom_1.Boom(lastDisconnect?.error)?.output.statusCode;
-                    if (raisonDeconnexion === baileys_1.DisconnectReason.badSession) {
-                        console.log('Session id érronée veuillez rescanner le qr svp ...');
-                    }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionClosed) {
-                        console.log('!!! connexion fermée, reconnexion en cours ...');
-                        main();
-                    }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionLost) {
-                        console.log('connexion au serveur perdue 😞 ,,, reconnexion en cours ... ');
-                        main();
-                    }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason?.connectionReplaced) {
-                        console.log('connexion réplacée ,,, une sesssion est déjà ouverte veuillez la fermer svp !!!');
-                    }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason.loggedOut) {
-                        console.log('vous êtes déconnecté,,, veuillez rescanner le code qr svp');
-                    }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason.restartRequired) {
-                        console.log('redémarrage en cours ▶️');
-                        main();
-                    }
+                    if (raisonDeconnexion === baileys_1.DisconnectReason.badSession) { fs.removeSync(__dirname + '/auth'); setTimeout(() => { isConnecting = false; main(); }, 3000); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionClosed) { setTimeout(() => { isConnecting = false; main(); }, 5000); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionLost) { setTimeout(() => { isConnecting = false; main(); }, 5000); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason?.connectionReplaced) { console.log('⚠️ Session replaced — stopping.'); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason.loggedOut) { fs.removeSync(__dirname + '/auth'); setTimeout(() => { isConnecting = false; main(); }, 20000); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason.restartRequired) { setTimeout(() => { isConnecting = false; main(); }, 3000); }
                     else {
 
                         console.log('redemarrage sur le coup de l\'erreur  ',raisonDeconnexion) ;         
@@ -955,7 +928,7 @@
                                     exec("pm2 restart all");            
                     }
                     // sleep(50000)
-                    console.log("hum " + connection);
+                    
                     main(); //console.log(session)
                 }
             });
