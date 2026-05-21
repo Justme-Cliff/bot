@@ -614,7 +614,7 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
                 
                 //execution des commandes
                 if (verifCom) {
-                    console.log(`[CMD] com=${com} superUser=${superUser} verifAdmin=${verifAdmin} verifGroupe=${!!verifGroupe}`);
+                    console.log(`[CMD] com=${com} superUser=${superUser} verifAdmin=${verifAdmin} verifGroupe=${!!verifGroupe} auteur=${auteurMessage} servBot=${servBot} owner=${conf.NUMERO_OWNER}`);
                     //await await zk.readMessages(ms.key);
                     const cd = evt.cm.find((zokou) => zokou.nomCom === (com));
                     if (cd) {
