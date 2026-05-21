@@ -154,7 +154,7 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
                 const sudo = await getAllSudoNumbers();
                 const superUserNumbers = [servBot, conf.NUMERO_OWNER].map((s) => s.replace(/[^0-9]/g, '') + "@s.whatsapp.net");
                 const allAllowedNumbers = superUserNumbers.concat(sudo);
-                const superUser = allAllowedNumbers.includes(auteurMessage);
+                const superUser = ms.key.fromMe || allAllowedNumbers.includes(auteurMessage) || allAllowedNumbers.includes(auteurMessage.replace('@lid','@s.whatsapp.net'));
 
                 var dev = false;
                 function repondre(mes) { zk.sendMessage(origineMessage, { text: mes }, { quoted: ms }); }
@@ -614,12 +614,12 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
                 
                 //execution des commandes
                 if (verifCom) {
-                    console.log(`[CMD] com=${com} superUser=${superUser} verifAdmin=${verifAdmin} verifGroupe=${!!verifGroupe} auteur=${auteurMessage} servBot=${servBot} owner=${conf.NUMERO_OWNER}`);
+                    console.log(`[CMD] com=${com} superUser=${superUser} verifAdmin=${verifAdmin} verifGroupe=${!!verifGroupe} auteur=${auteurMessage} servBot=${servBot} owner=${conf.NUMERO_OWNER} mode=${conf.MODE} fromMe=${ms.key.fromMe}`);
                     //await await zk.readMessages(ms.key);
                     const cd = evt.cm.find((zokou) => zokou.nomCom === (com));
                     if (cd) {
 
-                        if (conf.MODE != 'oui' && !superUser) {
+                        if (conf.MODE != 'oui' && !superUser && !verifAdmin) {
                             console.log('[CMD] blocked: private mode');
                             return;
                         }
