@@ -913,11 +913,12 @@ console.error = (...a) => { const s = String(a[0]??''); if (_sl.some(x=>s.includ
                 }
                 else if (connection == "close") {
                     let raisonDeconnexion = new boom_1.Boom(lastDisconnect?.error)?.output.statusCode;
-                    if (raisonDeconnexion === baileys_1.DisconnectReason.badSession) { fs.removeSync(__dirname + '/auth'); setTimeout(() => { isConnecting = false; main(); }, 3000); }
+                    const clearAuth = () => { try { fs.readdirSync(__dirname+'/auth').forEach(f => fs.removeSync(__dirname+'/auth/'+f)); } catch(e) {} };
+                    if (raisonDeconnexion === baileys_1.DisconnectReason.badSession) { clearAuth(); setTimeout(() => { isConnecting = false; main(); }, 3000); }
                     else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionClosed) { setTimeout(() => { isConnecting = false; main(); }, 5000); }
                     else if (raisonDeconnexion === baileys_1.DisconnectReason.connectionLost) { setTimeout(() => { isConnecting = false; main(); }, 5000); }
                     else if (raisonDeconnexion === baileys_1.DisconnectReason?.connectionReplaced) { console.log('⚠️ Session replaced — stopping.'); }
-                    else if (raisonDeconnexion === baileys_1.DisconnectReason.loggedOut) { fs.removeSync(__dirname + '/auth'); setTimeout(() => { isConnecting = false; main(); }, 20000); }
+                    else if (raisonDeconnexion === baileys_1.DisconnectReason.loggedOut) { clearAuth(); setTimeout(() => { isConnecting = false; main(); }, 20000); }
                     else if (raisonDeconnexion === baileys_1.DisconnectReason.restartRequired) { setTimeout(() => { isConnecting = false; main(); }, 3000); }
                     else {
 
